@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Model Comparison | Adaptive IDS</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"/>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      color: #fff;
+      background: 
+        linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.7)),
+        url('https://plus.unsplash.com/premium_photo-1678565879444-f87c8bd9f241?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTd8fGFsZ29yaXRobXxlbnwwfHwwfHx8MA%3D%3D&auto=format&fit=crop&q=60&w=500') 
+        no-repeat center center fixed;
+      background-size: cover;
+    }
+    nav, footer { background: rgba(0, 0, 0, 0.4); backdrop-filter: blur(8px); color: #cdeaff; }
+    nav { display: flex; justify-content: space-between; align-items: center; padding: 20px 50px; border-bottom: 1px solid rgba(0, 212, 255, 0.3); }
+    .logo { font-size: 26px; font-weight: 800; color: #00d4ff; }
+    .nav { list-style: none; display: flex; gap: 35px; }
+    .nav li a { color: #e0f7ff; text-decoration: none; font-weight: 500; transition: 0.3s; }
+    .nav li a:hover { color: #00ff88; }
+    footer { text-align: center; padding: 25px; border-top: 1px solid rgba(0,212,255,0.3); }
+
+    .container {
+      height: 85vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+    }
+
+    h1 { font-size: 2.6rem; background: linear-gradient(90deg,#00d4ff,#00ff88); -webkit-background-clip:text; -webkit-text-fill-color:transparent; margin-bottom: 10px; }
+    p { color: #e9faff; margin-bottom: 30px; max-width: 700px; }
+
+    select {
+      padding: 12px 20px;
+      border-radius: 25px;
+      border: none;
+      outline: none;
+      font-size: 1rem;
+      background: rgba(255,255,255,0.9);
+      color: #000;
+      margin-bottom: 20px;
+      width: 260px;
+      text-align: center;
+    }
+
+    button {
+      background: linear-gradient(45deg,#00d4ff,#00ff88);
+      color: #000;
+      padding: 12px 40px;
+      border-radius: 30px;
+      border: none;
+      cursor: pointer;
+      font-weight: 700;
+      box-shadow: 0 0 25px rgba(0,212,255,0.6);
+      transition: all 0.3s;
+    }
+    button:hover { transform: translateY(-3px); box-shadow: 0 0 35px rgba(0,255,200,0.8); }
+
+    .output {
+      margin-top: 35px;
+      background: rgba(0,0,0,0.4);
+      padding: 20px 30px;
+      border-radius: 20px;
+      max-width: 550px;
+      line-height: 1.6;
+      box-shadow: 0 0 20px rgba(0,255,200,0.2);
+      animation: fadeIn 0.7s ease-in-out;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+  <nav>
+    <div class="logo"><i class="fas fa-shield-alt"></i> AEGIS-IoT</div>
+    <ul class="nav">
+      <li><a href="/home">Home</a></li>
+      <li><a href="/upload">Upload</a></li>
+      <li><a href="/model" class="active">Model</a></li>
+      <li><a href="/prediction">Prediction</a></li>
+      <li><a href="/manual">Manual</a></li>
+      <li><a href="/index2">Logout</a></li>
+    </ul>
+  </nav>
+
+  <section class="container">
+    <h1>Evaluate ML Models</h1>
+    <p>Select a trained model to view its performance and learn how it detects evolving IoT threats. <a href="/manual" style="color: #00ff88; text-decoration: underline;">New here? Read when to use each model &rarr;</a></p>
+
+    <form method="POST" action="/model">
+      <select name="algo" required>
+        <option value="">-- Select a Model --</option>
+        <option value="random_forest">Random Forest Classifier</option>
+        <option value="fnn">Feedforward Neural Network (FNN)</option>
+        <option value="dnn">Deep Neural Network (DNN)</option>
+        <option value="ae_fnn">Autoencoder–FNN Fusion</option>
+      </select><br>
+      <button type="submit"><i class="fas fa-chart-line"></i> View Accuracy</button>
+    </form>
+
+    {% if msg %}
+    <div class="output">
+      <p>{{ msg }}</p>
+      <p>{{ msg1 }}</p>
+      <p>{{ msg2 }}</p>
+    </div>
+    {% endif %}
+  </section>
+
+  <footer>© 2026 Adaptive IDS | AI-Powered Security</footer>
+</body>
+</html>

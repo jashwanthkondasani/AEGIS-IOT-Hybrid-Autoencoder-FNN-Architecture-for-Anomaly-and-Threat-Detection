@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>AEGIS-IoT | Hybrid Autoencoder + FNN Architecture</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"/>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      color: #fff;
+      overflow-x: hidden;
+      background: url('https://plus.unsplash.com/premium_photo-1688678097510-38711f21668b?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8OXx8aW90fGVufDB8fDB8fHww&auto=format&fit=crop&q=80&w=1400') no-repeat center center fixed;
+      background-size: cover;
+    }
+
+    /* Navigation Bar */
+    nav {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      padding: 20px 50px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: rgba(0, 0, 0, 0.45);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(0, 212, 255, 0.2);
+      z-index: 1000;
+      transition: all 0.4s ease;
+    }
+
+    nav.scrolled {
+      background: rgba(0, 0, 0, 0.85);
+      box-shadow: 0 4px 20px rgba(0, 212, 255, 0.15);
+    }
+
+    .logo {
+      font-size: 26px;
+      font-weight: 800;
+      color: #00d4ff;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .logo i {
+      font-size: 32px;
+      background: linear-gradient(45deg, #00d4ff, #00aaff);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 0 8px rgba(0, 212, 255, 0.6));
+    }
+
+    .nav {
+      list-style: none;
+      display: flex;
+      gap: 35px;
+    }
+
+    .nav li a {
+      color: #e0f7ff;
+      text-decoration: none;
+      font-weight: 500;
+      font-size: 16px;
+      position: relative;
+      transition: 0.3s;
+    }
+
+    .nav li a::after {
+      content: '';
+      position: absolute;
+      width: 0;
+      height: 2px;
+      background: linear-gradient(90deg, #00d4ff, #00ff88);
+      bottom: -6px;
+      left: 0;
+      transition: 0.3s;
+    }
+
+    .nav li a:hover::after,
+    .nav li a.active::after {
+      width: 100%;
+    }
+
+    .login-btn a {
+      background: linear-gradient(135deg, #00ff88, #00d4ff, #0088ff);
+      color: #000;
+      padding: 12px 28px;
+      border-radius: 30px;
+      font-weight: 700;
+      font-size: 15px;
+      box-shadow: 0 0 15px rgba(0, 212, 255, 0.6);
+      transition: all 0.3s ease;
+      background-size: 200% auto;
+    }
+
+    .login-btn a:hover {
+      background-position: right center;
+      transform: translateY(-3px);
+      box-shadow: 0 0 25px rgba(0, 255, 200, 0.8);
+    }
+
+    /* Hero Section */
+    .hero {
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+      text-align: center;
+      background: rgba(0, 0, 0, 0.6);
+      backdrop-filter: blur(3px);
+      padding: 0 20px;
+    }
+
+    .hero h1 {
+      font-size: 3.4rem;
+      max-width: 960px;
+      margin-bottom: 14px;
+      background: linear-gradient(90deg, #00d4ff, #00ff88, #00d4ff);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: gradientShift 6s ease infinite;
+      line-height: 1.25;
+    }
+
+    .hero-subtitle {
+      font-size: 1.45rem;
+      font-weight: 700;
+      color: #00d4ff;
+      margin-bottom: 18px;
+      text-shadow: 0 0 12px rgba(0, 212, 255, 0.35);
+    }
+
+    @keyframes gradientShift {
+      0%, 100% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+    }
+
+    .hero p {
+      font-size: 1.18rem;
+      color: #d0f8ff;
+      max-width: 780px;
+      margin-bottom: 30px;
+      line-height: 1.65;
+    }
+
+    .highlight {
+      color: #00ff88;
+      font-weight: 600;
+    }
+
+    .cta-btn {
+      background: linear-gradient(45deg, #00d4ff, #00ff88);
+      color: #000;
+      padding: 14px 32px;
+      border-radius: 30px;
+      font-weight: 700;
+      text-decoration: none;
+      transition: all 0.4s;
+      box-shadow: 0 6px 20px rgba(0, 212, 255, 0.5);
+    }
+
+    .cta-btn:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 30px rgba(0, 212, 255, 0.7);
+    }
+
+    /* Footer */
+    footer {
+      background: rgba(0, 0, 0, 0.75);
+      backdrop-filter: blur(8px);
+      text-align: center;
+      padding: 25px 15px;
+      border-top: 1px solid rgba(0, 212, 255, 0.3);
+      color: #cdeaff;
+      font-size: 15px;
+      position: relative;
+    }
+
+    footer::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 2px;
+      background: linear-gradient(90deg, #00d4ff, #00ff88, #00d4ff);
+      animation: glowLine 6s linear infinite;
+    }
+
+    @keyframes glowLine {
+      0% { background-position: 0% 50%; }
+      100% { background-position: 100% 50%; }
+    }
+
+    @media (max-width: 768px) {
+      .hero h1 { font-size: 2.4rem; }
+      .hero p { font-size: 1rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navigation -->
+  <nav>
+    <div class="logo">
+      <i class="fas fa-shield-alt"></i> AEGIS-IoT
+    </div>
+    <ul class="nav">
+      <li><a href="/index2" class="active">Home</a></li>
+      <li><a href="/about">About</a></li>
+      <li><a href="/manual">Manual</a></li>
+      <li><a href="/register">Register</a></li>
+      <li class="login-btn"><a href="/login">Login</a></li>
+    </ul>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <h1>AEGIS-IoT: Hybrid Autoencoder + FNN Architecture</h1>
+    <h2 class="hero-subtitle">Anomaly and Threat Detection for IoT Networks</h2>
+    <p>
+      A pioneering fusion of <span class="highlight">Autoencoder</span> and 
+      <span class="highlight">Feed-Forward Neural Networks (FNN)</span> 
+      to autonomously detect, adapt, and neutralize emerging cyber threats in real-time IoT environments.
+    </p>
+    <a href="/about" class="cta-btn">Explore AEGIS-IoT Architecture</a>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <p>© 2026 AEGIS-IoT | Built for Secure IoT Ecosystems</p>
+  </footer>
+
+  <script>
+    window.addEventListener('scroll', () => {
+      const nav = document.querySelector('nav');
+      nav.classList.toggle('scrolled', window.scrollY > 50);
+    });
+  </script>
+</body>
+</html>

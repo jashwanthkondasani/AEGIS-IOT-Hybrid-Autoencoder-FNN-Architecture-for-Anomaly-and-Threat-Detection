@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Upload Dataset | Adaptive IDS</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"/>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      color: #fff;
+      overflow-x: hidden;
+      background: 
+        linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.6)),
+        url('https://plus.unsplash.com/premium_photo-1683288537078-a04cc87545f6?ixlib=rb-4.1.0&auto=format&fit=crop&w=1200&q=80') 
+        no-repeat center center fixed;
+      background-size: cover;
+    }
+
+    /* Navbar */
+    nav {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      padding: 20px 50px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: rgba(0, 0, 0, 0.35);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(0, 212, 255, 0.2);
+      z-index: 1000;
+      transition: all 0.4s ease;
+    }
+
+    nav.scrolled {
+      background: rgba(0, 0, 0, 0.7);
+      box-shadow: 0 4px 20px rgba(0, 212, 255, 0.15);
+    }
+
+    .logo {
+      font-size: 26px;
+      font-weight: 800;
+      color: #00d4ff;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .logo i {
+      font-size: 30px;
+      background: linear-gradient(45deg, #00d4ff, #00aaff);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 0 8px rgba(0, 212, 255, 0.6));
+    }
+
+    .nav {
+      list-style: none;
+      display: flex;
+      gap: 35px;
+    }
+
+    .nav li a {
+      color: #e0f7ff;
+      text-decoration: none;
+      font-weight: 500;
+      position: relative;
+      transition: 0.3s;
+    }
+
+    .nav li a::after {
+      content: '';
+      position: absolute;
+      width: 0;
+      height: 2px;
+      background: linear-gradient(90deg, #00d4ff, #00ff88);
+      bottom: -6px;
+      left: 0;
+      transition: 0.3s;
+    }
+
+    .nav li a:hover::after,
+    .nav li a.active::after {
+      width: 100%;
+    }
+
+    .logout-btn a {
+      background: linear-gradient(135deg, #00ff88, #00d4ff, #0088ff);
+      color: #000;
+      padding: 12px 26px;
+      border-radius: 30px;
+      font-weight: 700;
+      box-shadow: 0 0 15px rgba(0, 212, 255, 0.6);
+      transition: all 0.3s ease;
+    }
+
+    .logout-btn a:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 0 25px rgba(0, 255, 200, 0.8);
+    }
+
+    /* Upload Section */
+    .upload-section {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 150px 20px 60px;
+      background: rgba(0,0,0,0.35);
+      backdrop-filter: blur(4px);
+    }
+
+    h1 {
+      font-size: 2.8rem;
+      margin-bottom: 20px;
+      background: linear-gradient(90deg, #00d4ff, #00ff88);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      text-shadow: 0 0 25px rgba(0, 255, 255, 0.3);
+    }
+
+    p {
+      max-width: 700px;
+      color: #e0faff;
+      margin-bottom: 30px;
+      font-size: 1.1rem;
+    }
+
+    form {
+      background: rgba(255, 255, 255, 0.08);
+      padding: 40px 50px;
+      border-radius: 20px;
+      border: 1px solid rgba(0, 212, 255, 0.3);
+      box-shadow: 0 0 30px rgba(0, 212, 255, 0.2);
+      display: inline-block;
+    }
+
+    input[type="file"] {
+      background: #001e26;
+      border: 1px solid #00d4ff;
+      color: #00ffcc;
+      padding: 12px;
+      border-radius: 10px;
+      margin-bottom: 20px;
+      width: 250px;
+    }
+
+    button {
+      background: linear-gradient(45deg, #00d4ff, #00ff88);
+      border: none;
+      color: #000;
+      font-weight: bold;
+      padding: 12px 30px;
+      border-radius: 30px;
+      cursor: pointer;
+      transition: all 0.3s;
+      box-shadow: 0 0 20px rgba(0, 212, 255, 0.6);
+    }
+
+    button:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 0 30px rgba(0, 255, 200, 0.8);
+    }
+
+    .msg {
+      margin-top: 25px;
+      color: #00ffcc;
+      font-weight: 600;
+      text-shadow: 0 0 8px rgba(0,255,200,0.5);
+    }
+
+    /* Table Preview */
+    .table-container {
+      margin-top: 50px;
+      width: 90%;
+      max-height: 450px;
+      overflow: auto;
+      border-radius: 15px;
+      background: rgba(255,255,255,0.1);
+      backdrop-filter: blur(6px);
+      border: 1px solid rgba(0, 212, 255, 0.25);
+      box-shadow: 0 0 20px rgba(0,255,200,0.15);
+    }
+
+    table {
+      border-collapse: collapse;
+      width: 100%;
+      color: #fff;
+    }
+
+    th, td {
+      padding: 10px 12px;
+      border-bottom: 1px solid rgba(0,255,200,0.15);
+    }
+
+    th {
+      background: rgba(0, 255, 200, 0.1);
+      color: #00ffcc;
+      position: sticky;
+      top: 0;
+      text-shadow: 0 0 10px rgba(0,255,200,0.4);
+    }
+
+    tr:hover {
+      background: rgba(0,255,200,0.07);
+    }
+
+    footer {
+      background: rgba(0, 0, 0, 0.7);
+      text-align: center;
+      padding: 25px;
+      color: #cdeaff;
+      font-size: 15px;
+      border-top: 1px solid rgba(0,212,255,0.3);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav>
+    <div class="logo"><i class="fas fa-shield-alt"></i> AEGIS-IoT</div>
+    <ul class="nav">
+      <li><a href="/home">Home</a></li>
+      <li><a href="/upload" class="active">Upload</a></li>
+      <li><a href="/model">Model</a></li>
+      <li><a href="/prediction">Prediction</a></li>
+      <li><a href="/manual">Manual</a></li>
+      <li class="logout-btn"><a href="/index2">Logout</a></li>
+    </ul>
+  </nav>
+
+  <!-- Upload Section -->
+  <section class="upload-section">
+    <h1>Upload Your IoT Dataset</h1>
+    <p>Upload your IoT traffic dataset (CSV or Excel) to preview and prepare it for model training and analysis.</p>
+
+    <div style="display: flex; gap: 20px; justify-content: center; align-items: stretch; flex-wrap: wrap; margin-bottom: 20px;">
+      <form action="/upload" method="POST" enctype="multipart/form-data" style="margin: 0;">
+        <input type="file" name="file" accept=".csv, .xlsx, .xls" required><br>
+        <button type="submit"><i class="fas fa-cloud-upload-alt"></i> Upload CSV/Excel File</button>
+      </form>
+
+      <form action="/upload" method="POST" style="margin: 0; display: flex; flex-direction: column; justify-content: center; align-items: center;">
+        <input type="hidden" name="load_sample" value="true">
+        <p style="color: #00d4ff; font-size: 14px; margin-bottom: 15px;"><i class="fas fa-server"></i> Ingest Live Gateway Log</p>
+        <button type="submit" style="background: linear-gradient(45deg, #00ff88, #00d4ff);">
+          <i class="fas fa-bolt"></i> Load Sample Dataset (500 Packets)
+        </button>
+      </form>
+    </div>
+
+    {% if msg %}
+      <div class="msg">{{ msg }}</div>
+    {% endif %}
+
+    {% if columns|length > 0 and rows|length > 0 %}
+    <div class="table-container">
+      <table>
+        <thead>
+          <tr>
+            {% for col in columns %}
+            <th>{{ col }}</th>
+            {% endfor %}
+          </tr>
+        </thead>
+        <tbody>
+          {% for row in rows %}
+          <tr>
+            {% for value in row %}
+            <td>{{ value }}</td>
+            {% endfor %}
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    {% endif %}
+  </section>
+
+  <footer>© 2026 Adaptive IDS | Secure IoT Ecosystems</footer>
+
+  <script>
+    window.addEventListener('scroll', () => {
+      const nav = document.querySelector('nav');
+      nav.classList.toggle('scrolled', window.scrollY > 50);
+    });
+  </script>
+</body>
+</html>

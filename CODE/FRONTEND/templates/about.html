@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>About | AEGIS-IoT - Hybrid Autoencoder + FNN Architecture</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"/>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      color: #fff;
+      overflow-x: hidden;
+      background: 
+        linear-gradient(rgba(0, 0, 0, 0.25), rgba(0, 0, 0, 0.25)),
+        url('https://plus.unsplash.com/premium_photo-1688678097958-0620a452f0e8?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1pbi1zYW1lLXNlcmllc3wxfHx8ZW58MHx8fHx8&auto=format&fit=crop&q=60&w=1200') center/cover no-repeat;
+      background-attachment: fixed;
+    }
+
+    /* Navbar */
+    nav {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      padding: 20px 50px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: rgba(0, 0, 0, 0.45);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(0, 212, 255, 0.2);
+      z-index: 1000;
+      transition: all 0.4s ease;
+    }
+
+    nav.scrolled {
+      background: rgba(0, 0, 0, 0.85);
+      box-shadow: 0 4px 20px rgba(0, 212, 255, 0.15);
+    }
+
+    .logo {
+      font-size: 26px;
+      font-weight: 800;
+      color: #00d4ff;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .logo i {
+      font-size: 32px;
+      background: linear-gradient(45deg, #00d4ff, #00aaff);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 0 8px rgba(0, 212, 255, 0.6));
+    }
+
+    .nav {
+      list-style: none;
+      display: flex;
+      gap: 35px;
+    }
+
+    .nav li a {
+      color: #e0f7ff;
+      text-decoration: none;
+      font-weight: 500;
+      font-size: 16px;
+      position: relative;
+      transition: 0.3s;
+    }
+
+    .nav li a::after {
+      content: '';
+      position: absolute;
+      width: 0;
+      height: 2px;
+      background: linear-gradient(90deg, #00d4ff, #00ff88);
+      bottom: -6px;
+      left: 0;
+      transition: 0.3s;
+    }
+
+    .nav li a:hover::after,
+    .nav li a.active::after {
+      width: 100%;
+    }
+
+    .login-btn a {
+      background: linear-gradient(135deg, #00ff88, #00d4ff, #0088ff);
+      color: #000;
+      padding: 12px 28px;
+      border-radius: 30px;
+      font-weight: 700;
+      font-size: 15px;
+      box-shadow: 0 0 15px rgba(0, 212, 255, 0.6);
+      transition: all 0.3s ease;
+      background-size: 200% auto;
+    }
+
+    .login-btn a:hover {
+      background-position: right center;
+      transform: translateY(-3px);
+      box-shadow: 0 0 25px rgba(0, 255, 200, 0.8);
+    }
+
+    /* About Section */
+    .about-section {
+      min-height: 100vh;
+      padding: 130px 10% 80px;
+      background: rgba(0, 0, 0, 0.52);
+      backdrop-filter: blur(4px);
+      text-align: center;
+    }
+
+    .about-section h1 {
+      font-size: 3.1rem;
+      max-width: 960px;
+      margin: 0 auto 14px;
+      background: linear-gradient(90deg, #00e6ff, #00ff99, #00e6ff);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: gradientShift 6s ease infinite;
+      line-height: 1.25;
+      text-shadow: 0 0 10px rgba(0, 255, 255, 0.35);
+    }
+
+    .about-subtitle {
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: #00d4ff;
+      margin-bottom: 24px;
+    }
+
+    @keyframes gradientShift {
+      0%, 100% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+    }
+
+    .about-section > p {
+      max-width: 880px;
+      margin: 0 auto 22px;
+      line-height: 1.75;
+      font-size: 1.1rem;
+      color: #eaffff;
+    }
+
+    .highlight {
+      color: #00ff88;
+      font-weight: 600;
+    }
+
+    .about-cards {
+      margin-top: 42px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 25px;
+    }
+
+    .card {
+      background: rgba(0, 0, 0, 0.42);
+      border: 1px solid rgba(0, 212, 255, 0.32);
+      padding: 30px 22px;
+      border-radius: 16px;
+      box-shadow: 0 0 25px rgba(0, 255, 255, 0.15);
+      transition: all 0.3s ease;
+    }
+
+    .card p {
+      font-size: 0.96rem;
+      line-height: 1.6;
+      color: #d8f6ff;
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 0 30px rgba(0, 255, 200, 0.5);
+    }
+
+    .card i {
+      font-size: 40px;
+      color: #00d4ff;
+      margin-bottom: 20px;
+    }
+
+    .card h3 {
+      margin-bottom: 10px;
+      color: #00ffcc;
+    }
+
+    /* Footer */
+    footer {
+      background: rgba(0, 0, 0, 0.55);
+      backdrop-filter: blur(6px);
+      text-align: center;
+      padding: 25px 15px;
+      border-top: 1px solid rgba(0, 212, 255, 0.3);
+      color: #cdeaff;
+      font-size: 15px;
+      position: relative;
+    }
+
+    footer::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 2px;
+      background: linear-gradient(90deg, #00d4ff, #00ff88, #00d4ff);
+      animation: glowLine 6s linear infinite;
+    }
+
+    @keyframes glowLine {
+      0% { background-position: 0% 50%; }
+      100% { background-position: 100% 50%; }
+    }
+
+    @media (max-width: 768px) {
+      .about-section h1 { font-size: 2.4rem; }
+      .about-section p { font-size: 1rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navigation -->
+  <nav>
+    <div class="logo">
+      <i class="fas fa-shield-alt"></i> AEGIS-IoT
+    </div>
+    <ul class="nav">
+      <li><a href="/index2">Home</a></li>
+      <li><a href="/about" class="active">About</a></li>
+      <li><a href="/manual">Manual</a></li>
+      <li><a href="/register">Register</a></li>
+      <li class="login-btn"><a href="/login">Login</a></li>
+    </ul>
+  </nav>
+
+  <!-- About Section -->
+  <section class="about-section">
+    <h1>AEGIS-IoT: Hybrid Autoencoder + FNN Architecture</h1>
+    <h2 class="about-subtitle">Anomaly and Threat Detection for IoT Networks</h2>
+    <p>
+      The <span class="highlight">AEGIS-IoT Architecture</span> enhances IoT network security through an intelligent fusion of an 
+      <span class="highlight">Autoencoder</span> and a <span class="highlight">Feed-Forward Neural Network (FNN)</span>. 
+      It adapts dynamically to evolving cyber threats and detects both known and zero-day attacks efficiently.
+    </p>
+    <p>
+      By learning complex network traffic patterns, it identifies malicious behavior with high accuracy. 
+      The Autoencoder extracts hidden data representations, while the FNN provides real-time intrusion classification. 
+      This hybrid architecture achieves <span class="highlight">high detection accuracy</span>, 
+      <span class="highlight">low false alarm rates</span>, and continuous adaptability to changing IoT environments.
+    </p>
+
+    <div class="about-cards">
+      <div class="card">
+        <i class="fas fa-network-wired"></i>
+        <h3>System Intelligence</h3>
+        <p>Employs deep learning-based adaptive mechanisms for identifying evolving intrusion patterns across IoT traffic.</p>
+      </div>
+
+      <div class="card">
+        <i class="fas fa-brain"></i>
+        <h3>Autoencoder-FNN Fusion</h3>
+        <p>Combines unsupervised representation learning with supervised classification to maximize model precision and adaptability.</p>
+      </div>
+
+      <div class="card">
+        <i class="fas fa-shield-halved"></i>
+        <h3>Enhanced Security</h3>
+        <p>Detects zero-day and sophisticated attacks by continuously retraining with real-time network behaviors.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <p>© 2026 AEGIS-IoT | Built for Secure IoT Ecosystems</p>
+  </footer>
+
+  <script>
+    window.addEventListener('scroll', () => {
+      const nav = document.querySelector('nav');
+      nav.classList.toggle('scrolled', window.scrollY > 50);
+    });
+  </script>
+
+</body>
+</html>
