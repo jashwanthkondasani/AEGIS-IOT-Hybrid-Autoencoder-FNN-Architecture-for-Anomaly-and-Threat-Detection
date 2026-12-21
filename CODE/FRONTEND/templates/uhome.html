@@ -207,11 +207,14 @@
     <div class="logo"><i class="fas fa-shield-alt"></i> AEGIS-IoT</div>
     <ul class="nav">
       <li><a href="/home" class="active">Home</a></li>
-      <li><a href="/upload">Upload</a></li>
       <li><a href="/model">Model</a></li>
+      <li><a href="/ip-inspect">IP Inspector</a></li>
       <li><a href="/prediction">Prediction</a></li>
-      <li><a href="/manual">Manual</a></li>
-      <li class="logout-btn"><a href="/index2">Logout</a></li>
+      {% if session.get('user_role') == 'Admin' %}
+      <li><a href="/history">History</a></li>
+      {% endif %}
+      <li><a href="/knowledge-hub">Knowledge Hub</a></li>
+      <li class="logout-btn"><a href="/logout">Logout</a></li>
     </ul>
   </nav>
 
@@ -225,8 +228,8 @@
       to autonomously detect, adapt, and neutralize emerging cyber threats in real-time IoT environments.
     </p>
     <div style="display: flex; gap: 16px; flex-wrap: wrap; justify-content: center;">
-      <a href="/manual" class="cta-btn"><i class="fas fa-book-open"></i> New User Manual</a>
-      <a href="/upload" class="cta-btn" style="background: rgba(0, 212, 255, 0.15); color: #00ff88; border: 1px solid #00ff88;">Start Detection <i class="fas fa-arrow-right"></i></a>
+      <a href="/knowledge-hub" class="cta-btn"><i class="fas fa-book-atlas"></i> Knowledge Hub</a>
+      <a href="/prediction" class="cta-btn" style="background: rgba(0, 212, 255, 0.15); color: #00ff88; border: 1px solid #00ff88;">Start Prediction <i class="fas fa-arrow-right"></i></a>
     </div>
   </section>
 

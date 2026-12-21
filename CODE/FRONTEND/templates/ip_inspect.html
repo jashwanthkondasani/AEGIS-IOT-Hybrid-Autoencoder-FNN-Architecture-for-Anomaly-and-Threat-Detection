@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>IP Traffic Inspector | AEGIS-IoT</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"/>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      color: #fff;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      background:
+        linear-gradient(rgba(0,0,0,0.35), rgba(0,0,0,0.78)),
+        url('https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&q=60&w=1200')
+        no-repeat center center fixed;
+      background-size: cover;
+    }
+    nav, footer { background: rgba(0, 0, 0, 0.45); backdrop-filter: blur(8px); color: #cdeaff; }
+    nav {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 20px 50px; border-bottom: 1px solid rgba(0, 212, 255, 0.3);
+    }
+    .logo { font-size: 26px; font-weight: 800; color: #00d4ff; }
+    .nav { list-style: none; display: flex; gap: 30px; margin: 0; padding: 0; align-items: center; }
+    .nav li a { color: #e0f7ff; text-decoration: none; font-weight: 500; transition: 0.3s; }
+    .nav li a:hover, .nav li a.active { color: #00ff88; }
+    footer { text-align: center; padding: 24px; border-top: 1px solid rgba(0,212,255,0.3); margin-top: auto; }
+
+    .container {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 36px 20px 50px;
+      text-align: center;
+    }
+
+    h1 {
+      font-size: 2.5rem;
+      background: linear-gradient(90deg, #00d4ff, #00ff88);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin: 0 0 10px;
+    }
+
+    .subtitle {
+      color: #dff6ff;
+      max-width: 720px;
+      margin: 0 0 24px;
+      font-size: 1rem;
+    }
+
+    .inspect-form {
+      background: rgba(5, 14, 28, 0.8);
+      border: 1px solid rgba(0, 212, 255, 0.4);
+      padding: 26px 30px;
+      border-radius: 18px;
+      width: 90%;
+      max-width: 860px;
+      box-shadow: 0 0 24px rgba(0, 212, 255, 0.28);
+      text-align: left;
+    }
+
+    .form-row {
+      display: block;
+    }
+
+    label {
+      display: block;
+      font-size: 0.85rem;
+      color: #9edbff;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    input[type="text"], input[type="file"] {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 10px;
+      border: 1px solid rgba(0, 212, 255, 0.35);
+      background: rgba(255, 255, 255, 0.08);
+      color: #fff;
+      outline: none;
+      font-size: 0.95rem;
+    }
+
+    input[type="text"]::placeholder { color: #9fc4d8; }
+
+    .btn-primary {
+      background: linear-gradient(45deg, #00d4ff, #00ff88);
+      color: #000;
+      padding: 12px 28px;
+      border-radius: 28px;
+      border: none;
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 0.95rem;
+      box-shadow: 0 0 20px rgba(0, 212, 255, 0.5);
+      transition: transform 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none;
+    }
+
+    .btn-primary:hover { transform: translateY(-2px); }
+
+    .btn-secondary {
+      background: rgba(0, 212, 255, 0.15);
+      color: #00d4ff;
+      border: 1px solid rgba(0, 212, 255, 0.5);
+      padding: 11px 22px;
+      border-radius: 28px;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 0.92rem;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn-secondary:hover { background: rgba(0, 212, 255, 0.28); }
+
+    .report-card {
+      margin-top: 26px;
+      width: 90%;
+      max-width: 920px;
+      background: rgba(5, 14, 28, 0.88);
+      border: 1px solid rgba(0, 255, 136, 0.45);
+      border-radius: 20px;
+      padding: 26px 30px;
+      text-align: left;
+      box-shadow: 0 0 28px rgba(0, 255, 136, 0.22);
+    }
+
+    .report-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+      margin-bottom: 18px;
+    }
+
+    .pill {
+      padding: 6px 14px;
+      border-radius: 20px;
+      font-size: 0.82rem;
+      font-weight: 700;
+    }
+    .pill-ok { background: rgba(0, 255, 136, 0.16); border: 1px solid #00ff88; color: #00ff88; }
+    .pill-warn { background: rgba(255, 170, 0, 0.16); border: 1px solid #ffaa00; color: #ffcc66; }
+
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 12px;
+      margin-bottom: 22px;
+    }
+
+    .info-box {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(0, 212, 255, 0.25);
+      border-radius: 12px;
+      padding: 12px 14px;
+    }
+
+    .info-box span {
+      display: block;
+      font-size: 0.76rem;
+      color: #9edbff;
+      margin-bottom: 4px;
+    }
+
+    .info-box strong {
+      font-size: 0.96rem;
+      color: #fff;
+      word-break: break-word;
+    }
+
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+      gap: 10px;
+      margin-bottom: 22px;
+    }
+
+    .feat-chip {
+      background: rgba(0, 212, 255, 0.08);
+      border: 1px solid rgba(0, 212, 255, 0.32);
+      border-radius: 10px;
+      padding: 10px 12px;
+    }
+
+    .feat-chip span {
+      display: block;
+      font-size: 0.75rem;
+      color: #00d4ff;
+      margin-bottom: 3px;
+    }
+
+    .feat-chip strong {
+      font-size: 1rem;
+      color: #00ff88;
+    }
+
+    .action-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .error {
+      margin-top: 16px;
+      color: #ff8080;
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+  <nav>
+    <div class="logo"><i class="fas fa-shield-alt"></i> AEGIS-IoT</div>
+    <ul class="nav">
+      <li><a href="/home">Home</a></li>
+      <li><a href="/model">Model</a></li>
+      <li><a href="/ip-inspect" class="active">IP Inspector</a></li>
+      <li><a href="/prediction">Prediction</a></li>
+      {% if session.get('user_role') == 'Admin' %}
+      <li><a href="/history">History</a></li>
+      {% endif %}
+      <li><a href="/knowledge-hub">Knowledge Hub</a></li>
+      <li><a href="/logout">Logout</a></li>
+    </ul>
+  </nav>
+
+  <section class="container">
+    <h1>IP Traffic Details Extractor</h1>
+    <p class="subtitle">
+      Enter a target IP address to inspect network details and extract the 12 flow features into the Prediction page.
+    </p>
+
+    <form class="inspect-form" action="/ip-inspect" method="POST">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <div class="form-row">
+        <div>
+          <label for="ipAddressInput">IoT Device IP / Host (IPv4, IPv6, IP:Port, or .local)</label>
+          <input type="text" id="ipAddressInput" name="ip_address" placeholder="e.g., 192.168.1.50, 10.77.135.200, fe80::1%en0, or 192.168.1.20:8080" value="{{ ip_input or '' }}" required>
+        </div>
+      </div>
+      <div style="margin-top: 16px; display: flex; justify-content: flex-end; align-items: center; flex-wrap: wrap; gap: 10px;">
+        <button type="submit" class="btn-primary">
+          <i class="fas fa-magnifying-glass"></i> Extract IP Details
+        </button>
+      </div>
+    </form>
+
+    {% if error %}
+    <p class="error">{{ error }}</p>
+    {% endif %}
+
+    {% if report %}
+    <div class="report-card">
+      <div class="report-head">
+        <div>
+          <h2 style="margin: 0 0 4px; color: #00ff88; font-size: 1.45rem;">
+            <i class="fas fa-server"></i> Extracted Details for {{ report.ip_address }}
+          </h2>
+          <span style="font-size: 0.86rem; color: #9edbff;">Source: {{ report.source_method }}</span>
+        </div>
+        {% if report.reachable %}
+        <span class="pill pill-ok"><i class="fas fa-circle-check"></i> Host Reachable</span>
+        {% else %}
+        <span class="pill pill-warn"><i class="fas fa-circle-exclamation"></i> Host Filtered / No Reply</span>
+        {% endif %}
+      </div>
+
+      <div class="info-grid">
+        <div class="info-box">
+          <span>IP Version &amp; Scope</span>
+          <strong>{{ report.ip_version }} — {{ report.ip_scope }}</strong>
+        </div>
+        <div class="info-box">
+          <span>Device Role / Profile</span>
+          <strong>{{ report.device_profile }}</strong>
+        </div>
+        <div class="info-box">
+          <span>Organization / ISP</span>
+          <strong>{{ report.org }} ({{ report.country }})</strong>
+        </div>
+        <div class="info-box">
+          <span>Network Block / CIDR</span>
+          <strong>{{ report.netrange }}</strong>
+        </div>
+        <div class="info-box">
+          <span>Reverse DNS Hostname</span>
+          <strong>{{ report.hostname }}</strong>
+        </div>
+        {% if report.mac_addr %}
+        <div class="info-box">
+          <span>LAN MAC Address</span>
+          <strong>{{ report.mac_addr }}{% if report.mac_note %} ({{ report.mac_note }}){% endif %}</strong>
+        </div>
+        {% endif %}
+        <div class="info-box">
+          <span>Open Ports Detected</span>
+          <strong>{{ report.open_ports|join(', ') if report.open_ports else 'None detected' }}</strong>
+        </div>
+        <div class="info-box">
+          <span>TCP RST Responses</span>
+          <strong>{{ report.rst_ports|length }} {{ '(' ~ (report.rst_ports|join(', ')) ~ ')' if report.rst_ports else '' }}</strong>
+        </div>
+        <div class="info-box">
+          <span>Active OS Connections</span>
+          <strong>{{ report.active_conns }}</strong>
+        </div>
+        <div class="info-box">
+          <span>Average Ping RTT / TTL</span>
+          <strong>{{ (report.ping_avg_ms ~ ' ms') if report.ping_avg_ms is not none else 'N/A' }}{% if report.ttl %} (TTL {{ report.ttl }}){% endif %}</strong>
+        </div>
+        <div class="info-box">
+          <span>Ping Packet Loss</span>
+          <strong>{{ report.packet_loss_pct }}%</strong>
+        </div>
+        <div class="info-box">
+          <span>Probe Duration</span>
+          <strong>{{ report.probe_duration_ms }} ms</strong>
+        </div>
+        <div class="info-box">
+          <span>Packets Analyzed</span>
+          <strong>{{ report.packets_analyzed }}</strong>
+        </div>
+      </div>
+
+      <h3 style="margin: 0 0 10px; color: #00d4ff; font-size: 1.05rem;">
+        <i class="fas fa-radar"></i> Live Service &amp; Security Findings
+      </h3>
+      <ul style="margin: 0 0 20px; padding-left: 20px; color: #dff6ff; font-size: 0.9rem; line-height: 1.6;">
+        {% for item in report.findings %}
+        <li>{{ item }}</li>
+        {% endfor %}
+      </ul>
+
+      <h3 style="margin: 0 0 12px; color: #00d4ff; font-size: 1.05rem;">
+        <i class="fas fa-sliders"></i> Extracted 12 Classifier Features
+      </h3>
+      <div class="features-grid">
+        {% for key, val in report.features.items() %}
+        <div class="feat-chip">
+          <span>{{ key }}</span>
+          <strong>{{ val }}</strong>
+        </div>
+        {% endfor %}
+      </div>
+
+      <div class="action-row">
+        <form action="/prediction" method="GET" style="margin: 0;">
+          <input type="hidden" name="source_ip" value="{{ report.ip_address }}">
+          {% for key, val in report.features.items() %}
+          <input type="hidden" name="{{ key }}" value="{{ val }}">
+          {% endfor %}
+          <button type="submit" class="btn-primary">
+            <i class="fas fa-file-import"></i> Import Details to Prediction Page
+          </button>
+        </form>
+      </div>
+    </div>
+    {% endif %}
+  </section>
+
+  <footer>© 2026 Adaptive IDS | Built for Secure IoT Ecosystems</footer>
+</body>
+</html>

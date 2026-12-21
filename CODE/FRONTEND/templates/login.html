@@ -175,6 +175,29 @@
       margin-bottom: 10px;
     }
 
+    .success-message {
+      color: #00ff88;
+      font-size: 14px;
+      margin-bottom: 10px;
+      font-weight: 600;
+    }
+
+    .auth-link {
+      margin-top: 16px;
+      font-size: 14px;
+      color: #cdeaff;
+    }
+
+    .auth-link a {
+      color: #00ff88;
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .auth-link a:hover {
+      text-decoration: underline;
+    }
+
     footer {
       background: rgba(0, 0, 0, 0.75);
       text-align: center;
@@ -193,7 +216,7 @@
     <ul class="nav">
       <li><a href="/index2">Home</a></li>
       <li><a href="/about">About</a></li>
-      <li><a href="/manual">Manual</a></li>
+      <li><a href="/knowledge-hub">Knowledge Hub</a></li>
       <li><a href="/register">Register</a></li>
       <li class="login-btn"><a href="/login" class="active">Login</a></li>
     </ul>
@@ -201,7 +224,12 @@
 
   <section class="form-container">
     <form action="/login" method="POST">
-      <h2>Welcome Back</h2>
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}" />
+      <h2>Welcome</h2>
+
+      {% if success_message %}
+      <p class="success-message">{{ success_message }}</p>
+      {% endif %}
 
       {% if message %}
       <p class="message">{{ message }}</p>
@@ -210,6 +238,7 @@
       <input type="email" name="email" placeholder="Email Address" required />
       <input type="password" name="password" placeholder="Password" required />
       <button type="submit">Login</button>
+      <p class="auth-link">New user? <a href="/register">Register</a></p>
     </form>
   </section>
 

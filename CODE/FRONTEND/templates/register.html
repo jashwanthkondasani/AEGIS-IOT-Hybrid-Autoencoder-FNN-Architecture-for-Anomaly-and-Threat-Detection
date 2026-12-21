@@ -61,19 +61,23 @@
 
     .form-container {
       min-height: 100vh; display: flex; justify-content: center; align-items: center;
-      background: rgba(0, 0, 0, 0.6); backdrop-filter: blur(4px); padding-top: 100px;
+      background: rgba(0, 0, 0, 0.6); backdrop-filter: blur(4px); padding: 100px 16px 32px;
     }
 
-    form {
+    .auth-card {
       background: rgba(0, 0, 0, 0.75); border: 1px solid rgba(0, 212, 255, 0.3);
       padding: 40px; border-radius: 20px; width: 100%; max-width: 420px;
       box-shadow: 0 0 25px rgba(0, 212, 255, 0.4); text-align: center;
     }
 
-    form h2 {
-      margin-bottom: 25px;
+    .auth-card h2 {
+      margin-bottom: 18px;
       background: linear-gradient(90deg, #00d4ff, #00ff88);
       -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+
+    .step-sub {
+      color: #cdeaff; font-size: 14px; margin-bottom: 14px; line-height: 1.45;
     }
 
     input {
@@ -92,15 +96,52 @@
       box-shadow: 0 4px 15px rgba(0, 212, 255, 0.4);
     }
 
-    button:hover {
+    button:hover:not(:disabled) {
       transform: translateY(-3px);
       box-shadow: 0 0 25px rgba(0, 255, 200, 0.8);
+    }
+
+    .resend-btn {
+      margin-top: 12px;
+      background: rgba(0, 212, 255, 0.12);
+      border: 1px solid rgba(0, 212, 255, 0.45);
+      color: #00d4ff;
+      box-shadow: none;
+    }
+
+    .resend-btn:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
     }
 
     .message {
       color: #ffb3b3;
       font-size: 14px;
       margin-bottom: 10px;
+    }
+
+    .success-message {
+      color: #00ff88;
+      font-size: 14px;
+      margin-bottom: 12px;
+      font-weight: 600;
+      line-height: 1.45;
+    }
+
+    .auth-link {
+      margin-top: 16px;
+      font-size: 14px;
+      color: #cdeaff;
+    }
+
+    .auth-link a {
+      color: #00ff88;
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .auth-link a:hover {
+      text-decoration: underline;
     }
 
     footer {
@@ -117,26 +158,91 @@
     <ul class="nav">
       <li><a href="/index2">Home</a></li>
       <li><a href="/about">About</a></li>
-      <li><a href="/manual">Manual</a></li>
+      <li><a href="/knowledge-hub">Knowledge Hub</a></li>
       <li><a href="/register" class="active">Register</a></li>
       <li class="login-btn"><a href="/login">Login</a></li>
     </ul>
   </nav>
 
   <section class="form-container">
-    <form action="/register" method="POST">
-      <h2>Create Your Account</h2>
+    <div class="auth-card">
+      {% if step == 'otp' %}
+        <h2>Verify Email OTP</h2>
+        <p class="step-sub">Enter the 6-digit OTP sent to <strong>{{ masked_email }}</strong></p>
 
-      {% if message %}
-      <p class="message">{{ message }}</p>
+        {% if success_message %}
+        <p class="success-message">{{ success_message }}</p>
+        {% endif %}
+
+        {% if message %}
+        <p class="message">{{ message }}</p>
+        {% endif %}
+
+        <form action="/verify-otp" method="POST">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"/>
+          <input
+            type="text"
+            id="otpInput"
+            name="otp"
+            inputmode="numeric"
+            pattern="[0-9]{6}"
+            maxlength="6"
+            placeholder="Enter 6-digit OTP"
+            autocomplete="one-time-code"
+            autofocus
+            required
+          />
+          <button type="submit">Verify OTP</button>
+        </form>
+
+        <form action="/resend-otp" method="POST">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"/>
+          <button type="submit" id="resendBtn" class="resend-btn" {% if cooldown_remaining > 0 %}disabled{% endif %}>
+            {% if cooldown_remaining > 0 %}
+              Resend OTP ({{ cooldown_remaining }}s)
+            {% else %}
+              Resend OTP
+            {% endif %}
+          </button>
+        </form>
+
+        <p class="auth-link"><a href="/register">Change email address</a></p>
+
+      {% elif step == 'password' %}
+        <h2>Create Password</h2>
+        <p class="step-sub">Verified email: <strong>{{ masked_email }}</strong></p>
+
+        {% if success_message %}
+        <p class="success-message">{{ success_message }}</p>
+        {% endif %}
+
+        {% if message %}
+        <p class="message">{{ message }}</p>
+        {% endif %}
+
+        <form action="/create-password" method="POST">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"/>
+          <input type="password" name="password" placeholder="Password (min 8 characters)" minlength="8" required/>
+          <input type="password" name="confirm_password" placeholder="Confirm Password" minlength="8" required/>
+          <button type="submit">Create Account</button>
+        </form>
+
+      {% else %}
+        <h2>Create Your Account</h2>
+
+        {% if message %}
+        <p class="message">{{ message }}</p>
+        {% endif %}
+
+        <form action="/register" method="POST">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"/>
+          <input type="email" name="email" placeholder="Email Address" required/>
+          <button type="submit">Continue</button>
+        </form>
+
+        <p class="auth-link">Already registered? <a href="/login">Login</a></p>
       {% endif %}
-
-      <input type="text" name="username" placeholder="Username" required/>
-      <input type="email" name="email" placeholder="Email Address" required/>
-      <input type="password" name="password" placeholder="Password" required/>
-      <input type="password" name="confirm_password" placeholder="Confirm Password" required/>
-      <button type="submit">Register</button>
-    </form>
+    </div>
   </section>
 
   <footer>
@@ -148,6 +254,30 @@
       const nav = document.querySelector('nav');
       nav.classList.toggle('scrolled', window.scrollY > 50);
     });
+
+    const otpInput = document.getElementById('otpInput');
+    if (otpInput) {
+      otpInput.addEventListener('input', () => {
+        otpInput.value = otpInput.value.replace(/\D/g, '').slice(0, 6);
+      });
+    }
+
+    const resendBtn = document.getElementById('resendBtn');
+    if (resendBtn) {
+      let cooldown = {{ (cooldown_remaining or 0)|int }};
+      if (cooldown > 0) {
+        const timer = setInterval(() => {
+          cooldown -= 1;
+          if (cooldown <= 0) {
+            clearInterval(timer);
+            resendBtn.disabled = false;
+            resendBtn.textContent = 'Resend OTP';
+          } else {
+            resendBtn.textContent = `Resend OTP (${cooldown}s)`;
+          }
+        }, 1000);
+      }
+    }
   </script>
 
 </body>

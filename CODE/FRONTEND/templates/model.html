@@ -84,19 +84,23 @@
     <div class="logo"><i class="fas fa-shield-alt"></i> AEGIS-IoT</div>
     <ul class="nav">
       <li><a href="/home">Home</a></li>
-      <li><a href="/upload">Upload</a></li>
       <li><a href="/model" class="active">Model</a></li>
+      <li><a href="/ip-inspect">IP Inspector</a></li>
       <li><a href="/prediction">Prediction</a></li>
-      <li><a href="/manual">Manual</a></li>
-      <li><a href="/index2">Logout</a></li>
+      {% if session.get('user_role') == 'Admin' %}
+      <li><a href="/history">History</a></li>
+      {% endif %}
+      <li><a href="/knowledge-hub">Knowledge Hub</a></li>
+      <li><a href="/logout">Logout</a></li>
     </ul>
   </nav>
 
   <section class="container">
     <h1>Evaluate ML Models</h1>
-    <p>Select a trained model to view its performance and learn how it detects evolving IoT threats. <a href="/manual" style="color: #00ff88; text-decoration: underline;">New here? Read when to use each model &rarr;</a></p>
+    <p>Select a trained model to view its performance and learn how it detects evolving IoT threats. <a href="/knowledge-hub" style="color: #00ff88; text-decoration: underline;">New here? Explore Model Specs &rarr;</a></p>
 
     <form method="POST" action="/model">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
       <select name="algo" required>
         <option value="">-- Select a Model --</option>
         <option value="random_forest">Random Forest Classifier</option>

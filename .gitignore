@@ -1,3 +1,7 @@
+# Environment secrets
+.env
+CODE/FRONTEND/.env
+
 # Python & Virtual Environment
 venv/
 __pycache__/

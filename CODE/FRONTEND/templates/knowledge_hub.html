@@ -1,10 +1,11 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Beginner User Manual | AEGIS-IoT</title>
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Knowledge Hub | AEGIS-IoT</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
   <style>
     * {
       margin: 0;
@@ -18,8 +19,7 @@
       overflow-x: hidden;
       background:
         linear-gradient(rgba(3, 10, 20, 0.86), rgba(3, 12, 24, 0.93)),
-        url('https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&q=60&w=1400')
-        no-repeat center center fixed;
+        url('https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&q=60&w=1400') no-repeat center center fixed;
       background-size: cover;
       line-height: 1.65;
     }
@@ -186,44 +186,13 @@
       font-size: 0.96rem;
     }
 
-    /* Controls: Search & Filter Tabs */
+    /* Controls: Filter Tabs */
     .controls-bar {
       display: flex;
       flex-direction: column;
       align-items: center;
       gap: 16px;
       margin-bottom: 38px;
-    }
-
-    .search-box {
-      position: relative;
-      width: 100%;
-      max-width: 540px;
-    }
-
-    .search-box i {
-      position: absolute;
-      left: 18px;
-      top: 50%;
-      transform: translateY(-50%);
-      color: #00d4ff;
-    }
-
-    .search-box input {
-      width: 100%;
-      padding: 13px 20px 13px 46px;
-      border-radius: 30px;
-      border: 1px solid rgba(0, 212, 255, 0.45);
-      background: rgba(0, 15, 30, 0.8);
-      color: #fff;
-      font-size: 15px;
-      outline: none;
-      transition: 0.3s;
-    }
-
-    .search-box input:focus {
-      border-color: #00ff88;
-      box-shadow: 0 0 18px rgba(0, 255, 136, 0.25);
     }
 
     .tabs {
@@ -256,6 +225,7 @@
     /* Section Headings */
     .manual-section {
       margin-bottom: 52px;
+      scroll-margin-top: 95px;
       animation: fadeIn 0.35s ease;
     }
 
@@ -284,19 +254,19 @@
     /* Cards & Grids */
     .grid-2 {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
       gap: 22px;
     }
 
     .grid-3 {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 20px;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 22px;
     }
 
     .grid-4 {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
       gap: 18px;
     }
 
@@ -308,6 +278,10 @@
       backdrop-filter: blur(8px);
       box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
       transition: transform 0.25s ease, border-color 0.25s ease;
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+      overflow: hidden;
     }
 
     .card:hover {
@@ -317,26 +291,34 @@
 
     .card-header {
       display: flex;
-      justify-content: space-between;
+      flex-direction: column;
       align-items: flex-start;
-      gap: 10px;
+      gap: 8px;
       margin-bottom: 12px;
     }
 
     .card h3 {
       color: #00d4ff;
-      font-size: 1.15rem;
+      font-size: 1.12rem;
+      line-height: 1.3;
       display: flex;
       align-items: center;
       gap: 9px;
+      width: 100%;
+      overflow-wrap: anywhere;
+    }
+
+    .card h3 i {
+      flex-shrink: 0;
     }
 
     .tag {
-      font-size: 12px;
+      font-size: 11.5px;
       font-weight: 700;
-      padding: 4px 10px;
+      padding: 4px 11px;
       border-radius: 14px;
       white-space: nowrap;
+      align-self: flex-start;
     }
 
     .tag-green {
@@ -384,6 +366,10 @@
       border-left: 3px solid #00d4ff;
       font-size: 0.92rem;
       color: #ebf9ff;
+    }
+
+    .qa-box:last-child {
+      margin-top: auto;
     }
 
     .qa-box strong {
@@ -446,7 +432,8 @@
       text-align: left;
     }
 
-    th, td {
+    th,
+    td {
       padding: 14px 18px;
       border-bottom: 1px solid rgba(0, 212, 255, 0.14);
       font-size: 0.95rem;
@@ -482,17 +469,33 @@
     }
 
     @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(10px); }
-      to { opacity: 1; transform: translateY(0); }
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
     }
 
     @media (max-width: 768px) {
-      nav { padding: 14px 20px; }
-      .nav { gap: 15px; }
-      .hero-header h1 { font-size: 2rem; }
+      nav {
+        padding: 14px 20px;
+      }
+
+      .nav {
+        gap: 15px;
+      }
+
+      .hero-header h1 {
+        font-size: 2rem;
+      }
     }
   </style>
 </head>
+
 <body>
 
   <!-- Navigation Bar -->
@@ -502,18 +505,21 @@
     </a>
     <ul class="nav">
       {% if session.get('user_email') %}
-        <li><a href="/home">Home</a></li>
-        <li><a href="/upload">Upload</a></li>
-        <li><a href="/model">Model</a></li>
-        <li><a href="/prediction">Prediction</a></li>
-        <li><a href="/manual" class="active">Manual</a></li>
-        <li class="pill-btn"><a href="/index2">Logout</a></li>
+      <li><a href="/home">Home</a></li>
+      <li><a href="/model">Model</a></li>
+      <li><a href="/ip-inspect">IP Inspector</a></li>
+      <li><a href="/prediction">Prediction</a></li>
+      {% if session.get('user_role') == 'Admin' %}
+      <li><a href="/history">History</a></li>
+      {% endif %}
+      <li><a href="/knowledge-hub" class="active">Knowledge Hub</a></li>
+      <li class="pill-btn"><a href="/logout">Logout</a></li>
       {% else %}
-        <li><a href="/index2">Home</a></li>
-        <li><a href="/about">About</a></li>
-        <li><a href="/manual" class="active">Manual</a></li>
-        <li><a href="/register">Register</a></li>
-        <li class="pill-btn"><a href="/login">Login</a></li>
+      <li><a href="/index2">Home</a></li>
+      <li><a href="/about">About</a></li>
+      <li><a href="/knowledge-hub" class="active">Knowledge Hub</a></li>
+      <li><a href="/register">Register</a></li>
+      <li class="pill-btn"><a href="/login">Login</a></li>
       {% endif %}
     </ul>
   </nav>
@@ -521,105 +527,100 @@
   <main class="manual-wrapper">
     <!-- Header -->
     <div class="hero-header">
-      <span class="badge"><i class="fas fa-book-open"></i> Easy Beginner Manual — No Technical Background Needed</span>
-      <h1>How AEGIS-IoT Works &amp; How to Use It</h1>
+      <span class="badge"><i class="fas fa-book-atlas"></i> Threat &amp; Architecture Knowledge Hub</span>
+      <h1>AEGIS-IoT Knowledge Hub</h1>
       <p>
-        First time here? Don't worry! This simple guide explains <strong>what</strong> this project does,
-        <strong>why</strong> each part is needed, and <strong>how</strong> to run it step by step.
+        Explore how <strong>AEGIS-IoT</strong> works, why each AI model is used, what the 12 network telemetry features
+        mean, and how threats are detected and mitigated.
       </p>
     </div>
 
     <!-- Simple What / Why / How Summary -->
     <div class="intro-banner">
       <div class="intro-box">
-        <h3><i class="fas fa-circle-question"></i> What is this Project?</h3>
+        <h3><i class="fas fa-circle-question"></i> What is this Application?</h3>
         <p>
-          Think of <strong>AEGIS-IoT</strong> as a smart security guard for smart devices (like Wi-Fi cameras, smart TVs, and home sensors). It checks internet data and spots hackers automatically.
+          Think of <strong>AEGIS-IoT</strong> as a smart security guard for smart devices (like Wi-Fi cameras, smart
+          TVs, and home sensors). It checks internet data and spots hackers automatically.
         </p>
       </div>
       <div class="intro-box">
         <h3><i class="fas fa-shield-halved"></i> Why do we need it?</h3>
         <p>
-          Smart devices are easy targets for cyber attacks. Normal firewalls only catch old attacks, but our AI learns what normal traffic looks like so it can catch <strong>both old and brand-new attacks</strong>.
+          Smart devices are easy targets for cyber attacks. Normal firewalls only catch old attacks, but our AI learns
+          what normal traffic looks like so it can catch <strong>both old and brand-new attacks</strong>.
         </p>
       </div>
       <div class="intro-box">
         <h3><i class="fas fa-play-circle"></i> How do I use it?</h3>
         <p>
-          Just 4 easy clicks: <strong>Login</strong> &rarr; <strong>Load Sample Data</strong> on Upload &rarr; <strong>Check Models</strong> &rarr; Click a test button on <strong>Prediction</strong> to see if traffic is Safe or an Attack!
+          <strong>Login</strong> &rarr; <strong>Extract IP
+            Details</strong> on <strong>IP Inspector</strong> &rarr; Import values into <strong>Prediction</strong> to
+          detect attacks and view prevention steps!
         </p>
       </div>
     </div>
 
-    <!-- Search & Filter Tabs -->
+    <!-- Filter Tabs -->
     <div class="controls-bar">
-      <div class="search-box">
-        <i class="fas fa-search"></i>
-        <input type="text" id="manualSearch" placeholder="Type any word to find help (e.g., login, model, flood, duration)...">
-      </div>
       <div class="tabs">
-        <button class="tab-btn active" data-section="all"><i class="fas fa-layer-group"></i> Show All</button>
-        <button class="tab-btn" data-section="workflow"><i class="fas fa-list-ol"></i> Step-by-Step Guide</button>
+        <button class="tab-btn active" data-section="workflow"><i class="fas fa-list-ol"></i> System Workflow</button>
         <button class="tab-btn" data-section="models"><i class="fas fa-robot"></i> Which Model to Use</button>
         <button class="tab-btn" data-section="features"><i class="fas fa-sliders"></i> Prediction Boxes (12)</button>
-        <button class="tab-btn" data-section="threats"><i class="fas fa-triangle-exclamation"></i> Attack Results</button>
+        <button class="tab-btn" data-section="threats"><i class="fas fa-triangle-exclamation"></i> Attack
+          Results</button>
       </div>
     </div>
 
-    <!-- SECTION 1: How to Execute / Use the Project -->
+    <!-- SECTION 1: How to Execute / Use the Application -->
     <section class="manual-section" data-category="workflow">
-      <h2 class="section-title"><i class="fas fa-list-ol"></i> How to Use &amp; Run the Project (4 Simple Steps)</h2>
-      <p class="section-subtitle">Follow these steps in order. Anyone can test the full project in under 2 minutes.</p>
+      <h2 class="section-title"><i class="fas fa-list-ol"></i> How to Use &amp; Run the Application</h2>
+      <p class="section-subtitle">Follow these steps in order. Extract IP flow values in IP Inspector and test them in
+        AEGIS-IoT.</p>
 
-      <div class="grid-4">
+      <div class="grid-3">
         <div class="card searchable">
           <div class="card-header">
             <h3><span class="step-num">1</span> Login</h3>
             <span class="tag tag-cyan">Start Here</span>
           </div>
-          <p class="qa-line"><span class="qa-label">What:</span> Sign in to open the working dashboard.</p>
-          <p class="qa-line"><span class="qa-label">Why:</span> Keeps your testing workspace separate from the home page.</p>
+          <p class="qa-line"><span class="qa-label">What:</span> Sign in with your registered email and password.</p>
+          <p class="qa-line"><span class="qa-label">Why:</span> Authenticates your analyst session before running scans.
+          </p>
           <div class="qa-box">
-            <strong>How to do it:</strong> Click <em>Login</em> and enter <code>ADMIN@IOT.COM</code> with password <code>ADMIN</code> (or any email &amp; password you like).
+            <strong>How to do it:</strong> Register on <em>Register</em> first, then sign in on <em>Login</em>.
           </div>
           <a href="/login" class="action-link">Go to Login <i class="fas fa-arrow-right"></i></a>
         </div>
 
         <div class="card searchable">
           <div class="card-header">
-            <h3><span class="step-num">2</span> Upload Data</h3>
-            <span class="tag tag-green">Page: Upload</span>
+            <h3><span class="step-num">2</span> Extract IP Details</h3>
+            <span class="tag tag-green">Page: IP Inspector</span>
           </div>
-          <p class="qa-line"><span class="qa-label">What:</span> Load network traffic data to see what the AI checks.</p>
-          <p class="qa-line"><span class="qa-label">Why:</span> Shows real smart-device data in a clean table so you can inspect it.</p>
+          <p class="qa-line"><span class="qa-label">What:</span> Enter an IP address inside the app to inspect host
+            details and extract the 12 flow features.</p>
+          <p class="qa-line"><span class="qa-label">Why:</span> Lets you import extracted telemetry values directly into
+            Prediction.</p>
           <div class="qa-box">
-            <strong>How to do it:</strong> Don't have a CSV file? Just click the green <em>"Load Sample Dataset (500 Packets)"</em> button!
+            <strong>How to do it:</strong> Open <em>IP Inspector</em>, enter the IP address, and click <em>Import
+              Details to Prediction Page</em>.
           </div>
-          <a href="/upload" class="action-link">Open Upload Page <i class="fas fa-arrow-right"></i></a>
+          <a href="/ip-inspect" class="action-link">Open IP Inspector <i class="fas fa-arrow-right"></i></a>
         </div>
 
         <div class="card searchable">
           <div class="card-header">
-            <h3><span class="step-num">3</span> Pick a Model</h3>
-            <span class="tag tag-cyan">Page: Model</span>
-          </div>
-          <p class="qa-line"><span class="qa-label">What:</span> Compare the 4 AI brains built into this project.</p>
-          <p class="qa-line"><span class="qa-label">Why:</span> Lets you see how accurate each AI model is before trusting it.</p>
-          <div class="qa-box">
-            <strong>How to do it:</strong> Choose any model from the dropdown box and click <em>"View Accuracy"</em>.
-          </div>
-          <a href="/model" class="action-link">Open Model Page <i class="fas fa-arrow-right"></i></a>
-        </div>
-
-        <div class="card searchable">
-          <div class="card-header">
-            <h3><span class="step-num">4</span> Test Prediction</h3>
+            <h3><span class="step-num">3</span> Run Prediction</h3>
             <span class="tag tag-amber">Page: Prediction</span>
           </div>
-          <p class="qa-line"><span class="qa-label">What:</span> Check if a network signal is Safe or an Attack.</p>
-          <p class="qa-line"><span class="qa-label">Why:</span> This is the live security scanner in action.</p>
+          <p class="qa-line"><span class="qa-label">What:</span> Enter the 12 extracted feature values and check if
+            traffic is Safe or an Attack.</p>
+          <p class="qa-line"><span class="qa-label">Why:</span> Immediately identifies attacks and shows how to control
+            &amp; prevent them.</p>
           <div class="qa-box">
-            <strong>How to do it:</strong> Click any colored quick button (e.g., <em>Benign</em> or <em>DDoS Flood</em>) to fill the boxes automatically, then click <em>Predict</em>!
+            <strong>How to do it:</strong> Paste or type the 12 extracted values into the boxes and click
+            <em>Predict</em>!
           </div>
           <a href="/prediction" class="action-link">Open Prediction Page <i class="fas fa-arrow-right"></i></a>
         </div>
@@ -628,7 +629,8 @@
 
     <!-- SECTION 2: Models Explained Simply -->
     <section class="manual-section" data-category="models">
-      <h2 class="section-title"><i class="fas fa-robot"></i> AI Models Explained Simply (Why Used &amp; Which Situation)</h2>
+      <h2 class="section-title"><i class="fas fa-robot"></i> AI Models Explained Simply (Why Used &amp; Which Situation)
+      </h2>
       <p class="section-subtitle">Think of "Models" as 4 different AI brains. Each one is good at a different job.</p>
 
       <div class="grid-2">
@@ -637,10 +639,13 @@
             <h3><i class="fas fa-tree"></i> 1. Random Forest</h3>
             <span class="tag tag-green">99.87% Accuracy</span>
           </div>
-          <p class="qa-line"><span class="qa-label">What it is:</span> Like asking 100 security guards to vote "Safe" or "Attack" and taking the majority answer.</p>
-          <p class="qa-line"><span class="qa-label">Why it is used:</span> It gives the highest accuracy and answers in a split second.</p>
+          <p class="qa-line"><span class="qa-label">What it is:</span> Like asking 100 security guards to vote "Safe" or
+            "Attack" and taking the majority answer.</p>
+          <p class="qa-line"><span class="qa-label">Why it is used:</span> It gives the highest accuracy and answers in
+            a split second.</p>
           <div class="qa-box">
-            <strong>Best situation to use:</strong> When you want the most accurate, fastest check for <strong>known attacks</strong> (like DDoS floods, scans, or password hacking).
+            <strong>Best situation to use:</strong> When you want the most accurate, fastest check for <strong>known
+              attacks</strong> (like DDoS floods, scans, or password hacking).
           </div>
         </div>
 
@@ -649,10 +654,15 @@
             <h3><i class="fas fa-diagram-project"></i> 2. Autoencoder + FNN (Our Main Model)</h3>
             <span class="tag tag-cyan">99.32% Accuracy</span>
           </div>
-          <p class="qa-line"><span class="qa-label">What it is:</span> Two brains working as a team. First, the <strong>Autoencoder</strong> learns what normal safe traffic looks like and spots anything weird. Second, the <strong>FNN</strong> names the exact attack.</p>
-          <p class="qa-line"><span class="qa-label">Why it is used:</span> Ordinary AI only catches attacks it saw before. This combo can catch <strong>brand-new, never-seen attacks</strong> too!</p>
+          <p class="qa-line"><span class="qa-label">What it is:</span> Two brains working as a team. First, the
+            <strong>Autoencoder</strong> learns what normal safe traffic looks like and spots anything weird. Second,
+            the <strong>FNN</strong> names the exact attack.
+          </p>
+          <p class="qa-line"><span class="qa-label">Why it is used:</span> Ordinary AI only catches attacks it saw
+            before. This combo can catch <strong>brand-new, never-seen attacks</strong> too!</p>
           <div class="qa-box">
-            <strong>Best situation to use:</strong> Real-life IoT networks where hackers keep inventing <strong>new or changing tricks</strong> (zero-day attacks).
+            <strong>Best situation to use:</strong> Real-life IoT networks where hackers keep inventing <strong>new or
+              changing tricks</strong> (zero-day attacks).
           </div>
         </div>
 
@@ -661,10 +671,13 @@
             <h3><i class="fas fa-bolt"></i> 3. FNN (Feedforward Neural Network)</h3>
             <span class="tag tag-cyan">99.57% Accuracy</span>
           </div>
-          <p class="qa-line"><span class="qa-label">What it is:</span> A fast, lightweight artificial brain that connects input numbers directly to an attack answer.</p>
-          <p class="qa-line"><span class="qa-label">Why it is used:</span> Very quick at telling apart tricky attacks that look almost identical.</p>
+          <p class="qa-line"><span class="qa-label">What it is:</span> A fast, lightweight artificial brain that
+            connects input numbers directly to an attack answer.</p>
+          <p class="qa-line"><span class="qa-label">Why it is used:</span> Very quick at telling apart tricky attacks
+            that look almost identical.</p>
           <div class="qa-box">
-            <strong>Best situation to use:</strong> Small routers or smart-home hubs with limited power that need quick decisions.
+            <strong>Best situation to use:</strong> Small routers or smart-home hubs with limited power that need quick
+            decisions.
           </div>
         </div>
 
@@ -673,58 +686,29 @@
             <h3><i class="fas fa-layer-group"></i> 4. DNN (Deep Neural Network)</h3>
             <span class="tag tag-amber">99.10% Accuracy</span>
           </div>
-          <p class="qa-line"><span class="qa-label">What it is:</span> A larger artificial brain with extra layers that thinks more deeply about the data.</p>
-          <p class="qa-line"><span class="qa-label">Why it is used:</span> Good at finding complex, hidden patterns inside huge amounts of traffic.</p>
+          <p class="qa-line"><span class="qa-label">What it is:</span> A larger artificial brain with extra layers that
+            thinks more deeply about the data.</p>
+          <p class="qa-line"><span class="qa-label">Why it is used:</span> Good at finding complex, hidden patterns
+            inside huge amounts of traffic.</p>
           <div class="qa-box">
-            <strong>Best situation to use:</strong> Big office or factory networks with thousands of smart devices talking at once.
+            <strong>Best situation to use:</strong> Big office or factory networks with thousands of smart devices
+            talking at once.
           </div>
         </div>
-      </div>
-
-      <!-- Simple Cheat Sheet Table -->
-      <div class="table-wrap">
-        <table>
-          <thead>
-            <tr>
-              <th>If your situation is...</th>
-              <th>Use this Model</th>
-              <th>Simple Reason</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr class="searchable">
-              <td>I want the <strong>highest accuracy</strong> right now</td>
-              <td><strong style="color:#00ff88;">Random Forest</strong></td>
-              <td>99.87% accurate and super fast on common attacks.</td>
-            </tr>
-            <tr class="searchable">
-              <td>I want to catch <strong>brand-new / unknown attacks</strong></td>
-              <td><strong style="color:#00d4ff;">Autoencoder + FNN</strong></td>
-              <td>Notices when traffic stops looking "normal", even for new hacks.</td>
-            </tr>
-            <tr class="searchable">
-              <td>I have a <strong>small device</strong> and need fast checks</td>
-              <td><strong style="color:#00d4ff;">FNN</strong></td>
-              <td>Light, fast, and 99.57% accurate.</td>
-            </tr>
-            <tr class="searchable">
-              <td>I am checking a <strong>very big network</strong></td>
-              <td><strong style="color:#ffcc66;">DNN</strong></td>
-              <td>Extra thinking layers handle large, messy data well.</td>
-            </tr>
-          </tbody>
-        </table>
       </div>
     </section>
 
     <!-- SECTION 3: The 12 Prediction Boxes in Simple English -->
     <section class="manual-section" data-category="features">
       <h2 class="section-title"><i class="fas fa-sliders"></i> What Do the 12 Boxes on the Prediction Page Mean?</h2>
-      <p class="section-subtitle">Each box asks for one clue about the internet traffic. Think of them like vital signs a doctor checks.</p>
+      <p class="section-subtitle">Each box asks for one clue about the internet traffic. Think of them like vital signs
+        a doctor checks.</p>
 
       <div class="tip-banner">
         <i class="fas fa-lightbulb" style="color:#00ff88; margin-right:6px;"></i>
-        <strong>Beginner Tip:</strong> You don't have to make up numbers! On the <a href="/prediction" style="color:#00ff88; font-weight:700;">Prediction page</a>, just click one of the 4 colored test buttons at the top and all 12 boxes fill in automatically.
+        <strong>Packet Extraction Tip:</strong> Enter an IP address on <a href="/ip-inspect"
+          style="color:#00d4ff; font-weight:700;">IP Inspector</a> to extract and import the 12 flow values directly
+        into the <a href="/prediction" style="color:#00ff88; font-weight:700;">Prediction page</a>.
       </div>
 
       <div class="grid-3">
@@ -734,7 +718,8 @@
             <span class="tag tag-cyan">Time</span>
           </div>
           <p class="qa-line"><span class="qa-label">What:</span> How long the connection stayed open.</p>
-          <div class="qa-box"><strong>Why checked:</strong> Normal sensors send quick updates and close. Hackers often keep connections open weirdly long.</div>
+          <div class="qa-box"><strong>Why checked:</strong> Normal sensors send quick updates and close. Hackers often
+            keep connections open weirdly long.</div>
         </div>
 
         <div class="card searchable">
@@ -743,7 +728,8 @@
             <span class="tag tag-cyan">Label Size</span>
           </div>
           <p class="qa-line"><span class="qa-label">What:</span> Size of the "address label" on each data packet.</p>
-          <div class="qa-box"><strong>Why checked:</strong> Hackers sometimes hide extra attack instructions inside oversized packet labels.</div>
+          <div class="qa-box"><strong>Why checked:</strong> Hackers sometimes hide extra attack instructions inside
+            oversized packet labels.</div>
         </div>
 
         <div class="card searchable">
@@ -751,8 +737,10 @@
             <h3>3. Protocol Type</h3>
             <span class="tag tag-cyan">Language</span>
           </div>
-          <p class="qa-line"><span class="qa-label">What:</span> A number showing which network rule is used (like TCP = 6, UDP = 17, ICMP = 1).</p>
-          <div class="qa-box"><strong>Why checked:</strong> Different attacks use different network rules (for example, ping floods use ICMP).</div>
+          <p class="qa-line"><span class="qa-label">What:</span> A number showing which network rule is used (like TCP =
+            6, UDP = 17, ICMP = 1).</p>
+          <div class="qa-box"><strong>Why checked:</strong> Different attacks use different network rules (for example,
+            ping floods use ICMP).</div>
         </div>
 
         <div class="card searchable">
@@ -760,8 +748,10 @@
             <h3>4. RST Count</h3>
             <span class="tag tag-red">Danger Clue</span>
           </div>
-          <p class="qa-line"><span class="qa-label">What:</span> How many times the connection was suddenly cut off ("Reset").</p>
-          <div class="qa-box"><strong>Why checked:</strong> High numbers usually mean a hacker is scanning closed ports or flooding your device!</div>
+          <p class="qa-line"><span class="qa-label">What:</span> How many times the connection was suddenly cut off
+            ("Reset").</p>
+          <div class="qa-box"><strong>Why checked:</strong> High numbers usually mean a hacker is scanning closed ports
+            or flooding your device!</div>
         </div>
 
         <div class="card searchable">
@@ -770,7 +760,8 @@
             <span class="tag tag-cyan">Total Data</span>
           </div>
           <p class="qa-line"><span class="qa-label">What:</span> Total size of all messages added together.</p>
-          <div class="qa-box"><strong>Why checked:</strong> Sudden huge totals can mean someone is stealing data or flooding your network.</div>
+          <div class="qa-box"><strong>Why checked:</strong> Sudden huge totals can mean someone is stealing data or
+            flooding your network.</div>
         </div>
 
         <div class="card searchable">
@@ -779,7 +770,8 @@
             <span class="tag tag-cyan">Smallest</span>
           </div>
           <p class="qa-line"><span class="qa-label">What:</span> Size of the smallest message sent.</p>
-          <div class="qa-box"><strong>Why checked:</strong> Attack tools often send tiny, repeated empty messages to overwhelm devices.</div>
+          <div class="qa-box"><strong>Why checked:</strong> Attack tools often send tiny, repeated empty messages to
+            overwhelm devices.</div>
         </div>
 
         <div class="card searchable">
@@ -788,7 +780,8 @@
             <span class="tag tag-cyan">Largest</span>
           </div>
           <p class="qa-line"><span class="qa-label">What:</span> Size of the biggest message sent.</p>
-          <div class="qa-box"><strong>Why checked:</strong> A sudden huge message can mean a hacker is sending an attack code or command.</div>
+          <div class="qa-box"><strong>Why checked:</strong> A sudden huge message can mean a hacker is sending an attack
+            code or command.</div>
         </div>
 
         <div class="card searchable">
@@ -796,8 +789,10 @@
             <h3>8. Average (AVG)</h3>
             <span class="tag tag-cyan">Typical Size</span>
           </div>
-          <p class="qa-line"><span class="qa-label">What:</span> The normal/average size of messages in this session.</p>
-          <div class="qa-box"><strong>Why checked:</strong> Healthy IoT sensors always send around the same size. Big jumps mean something changed.</div>
+          <p class="qa-line"><span class="qa-label">What:</span> The normal/average size of messages in this session.
+          </p>
+          <div class="qa-box"><strong>Why checked:</strong> Healthy IoT sensors always send around the same size. Big
+            jumps mean something changed.</div>
         </div>
 
         <div class="card searchable">
@@ -806,7 +801,8 @@
             <span class="tag tag-cyan">Traffic Volume</span>
           </div>
           <p class="qa-line"><span class="qa-label">What:</span> Overall amount of data passing through right now.</p>
-          <div class="qa-box"><strong>Why checked:</strong> Helps separate small sneaky scans from massive traffic-crashing floods.</div>
+          <div class="qa-box"><strong>Why checked:</strong> Helps separate small sneaky scans from massive
+            traffic-crashing floods.</div>
         </div>
 
         <div class="card searchable">
@@ -814,8 +810,10 @@
             <h3>10. IAT (Gap Time)</h3>
             <span class="tag tag-amber">Speed Clue</span>
           </div>
-          <p class="qa-line"><span class="qa-label">What:</span> How much pause time is between one message and the next.</p>
-          <div class="qa-box"><strong>Why checked:</strong> Almost zero pause means a robot is firing messages non-stop (a classic flood attack!).</div>
+          <p class="qa-line"><span class="qa-label">What:</span> How much pause time is between one message and the
+            next.</p>
+          <div class="qa-box"><strong>Why checked:</strong> Almost zero pause means a robot is firing messages non-stop
+            (a classic flood attack!).</div>
         </div>
 
         <div class="card searchable">
@@ -824,7 +822,8 @@
             <span class="tag tag-cyan">Strength</span>
           </div>
           <p class="qa-line"><span class="qa-label">What:</span> Overall strength or heaviness of the traffic.</p>
-          <div class="qa-box"><strong>Why checked:</strong> Heavy strength + fast speed usually means an active flood or heavy attack payload.</div>
+          <div class="qa-box"><strong>Why checked:</strong> Heavy strength + fast speed usually means an active flood or
+            heavy attack payload.</div>
         </div>
 
         <div class="card searchable">
@@ -833,7 +832,8 @@
             <span class="tag tag-amber">Stability</span>
           </div>
           <p class="qa-line"><span class="qa-label">What:</span> How steady or bouncy the message sizes are.</p>
-          <div class="qa-box"><strong>Why checked:</strong> Normal sensors are steady (low variance). Attacks jump up and down wildly (high variance).</div>
+          <div class="qa-box"><strong>Why checked:</strong> Normal sensors are steady (low variance). Attacks jump up
+            and down wildly (high variance).</div>
         </div>
       </div>
     </section>
@@ -841,7 +841,8 @@
     <!-- SECTION 4: Attack Results Explained Simply -->
     <section class="manual-section" data-category="threats">
       <h2 class="section-title"><i class="fas fa-triangle-exclamation"></i> Attacks &amp; Results Explained Simply</h2>
-      <p class="section-subtitle">Here is what every attack type means in plain words and what you should do if it appears.</p>
+      <p class="section-subtitle">Here is what every attack type means in plain words and what you should do if it
+        appears.</p>
 
       <div class="grid-3">
         <div class="card searchable">
@@ -849,7 +850,8 @@
             <h3><i class="fas fa-circle-check" style="color:#00ff88;"></i> BenignTraffic</h3>
             <span class="tag tag-green">Safe</span>
           </div>
-          <p class="qa-line"><span class="qa-label">Meaning:</span> Completely normal, healthy smart-device activity (no attack).</p>
+          <p class="qa-line"><span class="qa-label">Meaning:</span> Completely normal, healthy smart-device activity (no
+            attack).</p>
           <div class="qa-box"><strong>What to do:</strong> Nothing! Your network is safe.</div>
         </div>
 
@@ -858,8 +860,10 @@
             <h3><i class="fas fa-globe" style="color:#ff8080;"></i> DDoS-HTTP_Flood</h3>
             <span class="tag tag-red">Attack: Web Jam</span>
           </div>
-          <p class="qa-line"><span class="qa-label">Meaning:</span> Hackers send thousands of fake webpage requests at once so your smart device's dashboard or server slows down and crashes.</p>
-          <div class="qa-box"><strong>What to do:</strong> Limit requests and block the sender's IP address on your router/firewall.</div>
+          <p class="qa-line"><span class="qa-label">Meaning:</span> Hackers send thousands of fake webpage requests at
+            once so your smart device's dashboard or server slows down and crashes.</p>
+          <div class="qa-box"><strong>What to do:</strong> Limit requests and block the sender's IP address on your
+            router/firewall.</div>
         </div>
 
         <div class="card searchable">
@@ -867,8 +871,10 @@
             <h3><i class="fas fa-burst" style="color:#ff8080;"></i> DDoS-ICMP_Flood</h3>
             <span class="tag tag-red">Attack: Ping Jam</span>
           </div>
-          <p class="qa-line"><span class="qa-label">Meaning:</span> Hackers flood your network with endless "ping" messages to choke your Wi-Fi bandwidth so real devices cannot talk.</p>
-          <div class="qa-box"><strong>What to do:</strong> Turn off public ping replies and block the flood source on your router.</div>
+          <p class="qa-line"><span class="qa-label">Meaning:</span> Hackers flood your network with endless "ping"
+            messages to choke your Wi-Fi bandwidth so real devices cannot talk.</p>
+          <div class="qa-box"><strong>What to do:</strong> Turn off public ping replies and block the flood source on
+            your router.</div>
         </div>
 
         <div class="card searchable">
@@ -876,8 +882,10 @@
             <h3><i class="fas fa-terminal" style="color:#ffcc66;"></i> CommandInjection</h3>
             <span class="tag tag-red">Attack: Takeover</span>
           </div>
-          <p class="qa-line"><span class="qa-label">Meaning:</span> Someone sneaks secret computer commands into your device to take control of it remotely.</p>
-          <div class="qa-box"><strong>What to do:</strong> Disconnect that device from Wi-Fi and update its software immediately.</div>
+          <p class="qa-line"><span class="qa-label">Meaning:</span> Someone sneaks secret computer commands into your
+            device to take control of it remotely.</p>
+          <div class="qa-box"><strong>What to do:</strong> Disconnect that device from Wi-Fi and update its software
+            immediately.</div>
         </div>
 
         <div class="card searchable">
@@ -885,8 +893,10 @@
             <h3><i class="fas fa-bug" style="color:#ff8080;"></i> Backdoor_Malware</h3>
             <span class="tag tag-red">Attack: Hidden Virus</span>
           </div>
-          <p class="qa-line"><span class="qa-label">Meaning:</span> A virus created a secret hidden door so a hacker can sneak back into your device anytime.</p>
-          <div class="qa-box"><strong>What to do:</strong> Reset the device, change all passwords, and scan your network.</div>
+          <p class="qa-line"><span class="qa-label">Meaning:</span> A virus created a secret hidden door so a hacker can
+            sneak back into your device anytime.</p>
+          <div class="qa-box"><strong>What to do:</strong> Reset the device, change all passwords, and scan your
+            network.</div>
         </div>
 
         <div class="card searchable">
@@ -894,8 +904,10 @@
             <h3><i class="fas fa-database" style="color:#ffcc66;"></i> SqlInjection</h3>
             <span class="tag tag-amber">Attack: Data Theft</span>
           </div>
-          <p class="qa-line"><span class="qa-label">Meaning:</span> Hacker types special fake text into a login or search box to trick the database into giving away passwords or user data.</p>
-          <div class="qa-box"><strong>What to do:</strong> Block the attacker and update the device's web software.</div>
+          <p class="qa-line"><span class="qa-label">Meaning:</span> Hacker types special fake text into a login or
+            search box to trick the database into giving away passwords or user data.</p>
+          <div class="qa-box"><strong>What to do:</strong> Block the attacker and update the device's web software.
+          </div>
         </div>
 
         <div class="card searchable">
@@ -903,8 +915,10 @@
             <h3><i class="fas fa-code" style="color:#ffcc66;"></i> XSS (Cross-Site Scripting)</h3>
             <span class="tag tag-amber">Attack: Browser Trick</span>
           </div>
-          <p class="qa-line"><span class="qa-label">Meaning:</span> Hacker hides fake code inside a device web page so when you open it, your login session or cookies get stolen.</p>
-          <div class="qa-box"><strong>What to do:</strong> Log out, clear browser cookies, block the sender, and patch the web page.</div>
+          <p class="qa-line"><span class="qa-label">Meaning:</span> Hacker hides fake code inside a device web page so
+            when you open it, your login session or cookies get stolen.</p>
+          <div class="qa-box"><strong>What to do:</strong> Log out, clear browser cookies, block the sender, and patch
+            the web page.</div>
         </div>
 
         <div class="card searchable">
@@ -912,8 +926,10 @@
             <h3><i class="fas fa-radar" style="color:#c084fc;"></i> VulnerabilityScan</h3>
             <span class="tag tag-amber">Warning: Checking Doors</span>
           </div>
-          <p class="qa-line"><span class="qa-label">Meaning:</span> Someone is knocking on every door of your network to find weak or unprotected devices before attacking.</p>
-          <div class="qa-box"><strong>What to do:</strong> Block that IP address and close unused ports or features.</div>
+          <p class="qa-line"><span class="qa-label">Meaning:</span> Someone is knocking on every door of your network to
+            find weak or unprotected devices before attacking.</p>
+          <div class="qa-box"><strong>What to do:</strong> Block that IP address and close unused ports or features.
+          </div>
         </div>
 
         <div class="card searchable">
@@ -921,8 +937,10 @@
             <h3><i class="fas fa-robot" style="color:#ff8080;"></i> Botnet / Mirai Hijack</h3>
             <span class="tag tag-red">IoT Attack: Zombie Device</span>
           </div>
-          <p class="qa-line"><span class="qa-label">Meaning:</span> A virus hijacks smart cameras or routers using easy default passwords and turns them into "zombie" bots that attack other people.</p>
-          <div class="qa-box"><strong>What to do:</strong> Never keep default passwords like "admin/1234"; restart and update device firmware.</div>
+          <p class="qa-line"><span class="qa-label">Meaning:</span> A virus hijacks smart cameras or routers using easy
+            default passwords and turns them into "zombie" bots that attack other people.</p>
+          <div class="qa-box"><strong>What to do:</strong> Never keep default passwords like "admin/1234"; restart and
+            update device firmware.</div>
         </div>
 
         <div class="card searchable">
@@ -930,8 +948,10 @@
             <h3><i class="fas fa-user-secret" style="color:#ffcc66;"></i> MITM (Eavesdropping)</h3>
             <span class="tag tag-amber">IoT Attack: Spying</span>
           </div>
-          <p class="qa-line"><span class="qa-label">Meaning:</span> A hacker secretly sits between your smart device and your Wi-Fi router to read or change private messages as they pass by.</p>
-          <div class="qa-box"><strong>What to do:</strong> Always use strong Wi-Fi passwords (WPA2/WPA3) and encrypted HTTPS connections.</div>
+          <p class="qa-line"><span class="qa-label">Meaning:</span> A hacker secretly sits between your smart device and
+            your Wi-Fi router to read or change private messages as they pass by.</p>
+          <div class="qa-box"><strong>What to do:</strong> Always use strong Wi-Fi passwords (WPA2/WPA3) and encrypted
+            HTTPS connections.</div>
         </div>
 
         <div class="card searchable">
@@ -939,8 +959,10 @@
             <h3><i class="fas fa-key" style="color:#ffcc66;"></i> Password Brute-Force</h3>
             <span class="tag tag-amber">IoT Attack: Guessing</span>
           </div>
-          <p class="qa-line"><span class="qa-label">Meaning:</span> An automated program tries thousands of common passwords per minute to break into your smart hub or router.</p>
-          <div class="qa-box"><strong>What to do:</strong> Use a long unique password and turn off remote login (Telnet/SSH) if you don't use it.</div>
+          <p class="qa-line"><span class="qa-label">Meaning:</span> An automated program tries thousands of common
+            passwords per minute to break into your smart hub or router.</p>
+          <div class="qa-box"><strong>What to do:</strong> Use a long unique password and turn off remote login
+            (Telnet/SSH) if you don't use it.</div>
         </div>
 
         <div class="card searchable">
@@ -948,16 +970,13 @@
             <h3><i class="fas fa-shield-virus" style="color:#00d4ff;"></i> Zero-Day / Unknown Attack</h3>
             <span class="tag tag-cyan">Caught by Autoencoder</span>
           </div>
-          <p class="qa-line"><span class="qa-label">Meaning:</span> A brand-new attack trick that security tools have never seen before, so normal rules don't recognize its name yet.</p>
-          <div class="qa-box"><strong>What to do:</strong> Our <strong>Autoencoder + FNN</strong> spots that it looks abnormal—isolate the device and check logs.</div>
+          <p class="qa-line"><span class="qa-label">Meaning:</span> A brand-new attack trick that security tools have
+            never seen before, so normal rules don't recognize its name yet.</p>
+          <div class="qa-box"><strong>What to do:</strong> Our <strong>Autoencoder + FNN</strong> spots that it looks
+            abnormal—isolate the device and check logs.</div>
         </div>
       </div>
     </section>
-
-    <div class="no-results" id="noResults">
-      <i class="fas fa-circle-info" style="font-size: 28px; margin-bottom: 10px; color: #00d4ff;"></i>
-      <p>Nothing matched your search. Try simple words like <strong>login</strong>, <strong>model</strong>, <strong>flood</strong>, <strong>safe</strong>, or <strong>time</strong>.</p>
-    </div>
   </main>
 
   <footer>© 2026 AEGIS-IoT | Built for Secure IoT Ecosystems</footer>
@@ -970,41 +989,14 @@
 
     const tabButtons = document.querySelectorAll('.tab-btn');
     const sections = document.querySelectorAll('.manual-section');
-    const searchInput = document.getElementById('manualSearch');
-    const noResults = document.getElementById('noResults');
 
-    let activeCategory = 'all';
+    let activeCategory = 'workflow';
 
     function applyFilters() {
-      const query = searchInput.value.trim().toLowerCase();
-      let anyVisibleCard = false;
-
       sections.forEach(section => {
         const category = section.getAttribute('data-category');
-        const categoryMatch = (activeCategory === 'all' || activeCategory === category);
-
-        if (!categoryMatch) {
-          section.classList.add('hidden');
-          return;
-        }
-
-        const items = section.querySelectorAll('.searchable');
-        let sectionHasMatch = false;
-
-        items.forEach(item => {
-          const text = item.textContent.toLowerCase();
-          const matchesQuery = (query === '' || text.includes(query));
-          item.style.display = matchesQuery ? '' : 'none';
-          if (matchesQuery) {
-            sectionHasMatch = true;
-            anyVisibleCard = true;
-          }
-        });
-
-        section.classList.toggle('hidden', !sectionHasMatch);
+        section.classList.toggle('hidden', activeCategory !== category);
       });
-
-      noResults.style.display = anyVisibleCard ? 'none' : 'block';
     }
 
     tabButtons.forEach(btn => {
@@ -1013,10 +1005,15 @@
         btn.classList.add('active');
         activeCategory = btn.getAttribute('data-section');
         applyFilters();
+        const targetSection = document.querySelector(`.manual-section[data-category="${activeCategory}"]`);
+        if (targetSection) {
+          targetSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
       });
     });
 
-    searchInput.addEventListener('input', applyFilters);
+    applyFilters();
   </script>
 </body>
+
 </html>

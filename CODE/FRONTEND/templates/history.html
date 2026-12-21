@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Threat History | AEGIS-IoT</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"/>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+    body {
+      color: #fff;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      background:
+        linear-gradient(rgba(3, 10, 20, 0.88), rgba(3, 12, 24, 0.94)),
+        url('https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&q=60&w=1400')
+        no-repeat center center fixed;
+      background-size: cover;
+    }
+
+    nav {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 18px 50px;
+      background: rgba(0, 0, 0, 0.55); backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(0, 212, 255, 0.28);
+      position: sticky; top: 0; z-index: 1000;
+    }
+    .logo { font-size: 26px; font-weight: 800; color: #00d4ff; display: flex; align-items: center; gap: 10px; }
+    .nav { list-style: none; display: flex; gap: 28px; align-items: center; flex-wrap: wrap; }
+    .nav li a { color: #e0f7ff; text-decoration: none; font-weight: 500; transition: 0.3s; }
+    .nav li a:hover, .nav li a.active { color: #00ff88; }
+    .logout-btn a {
+      background: linear-gradient(135deg, #00ff88, #00d4ff, #0088ff);
+      color: #000 !important; padding: 10px 22px; border-radius: 30px; font-weight: 700;
+      box-shadow: 0 0 15px rgba(0, 212, 255, 0.5);
+    }
+
+    main {
+      flex: 1;
+      max-width: 1220px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 40px 24px 60px;
+    }
+
+    .page-header {
+      display: flex; justify-content: space-between; align-items: flex-start;
+      flex-wrap: wrap; gap: 16px; margin-bottom: 28px;
+    }
+    h1 {
+      font-size: 2.3rem;
+      background: linear-gradient(90deg, #00d4ff, #00ff88);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      margin-bottom: 6px;
+    }
+    .subtitle { color: #cbeeff; font-size: 0.98rem; }
+
+    .db-pill {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 9px 16px; border-radius: 25px; font-size: 0.88rem; font-weight: 700;
+    }
+    .db-ok { background: rgba(0, 255, 136, 0.14); border: 1px solid #00ff88; color: #00ff88; }
+    .db-err { background: rgba(255, 77, 77, 0.16); border: 1px solid #ff4d4d; color: #ff9999; }
+
+    .stats-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 16px; margin-bottom: 28px;
+    }
+    .stat-card {
+      background: rgba(8, 18, 34, 0.8);
+      border: 1px solid rgba(0, 212, 255, 0.28);
+      border-radius: 16px; padding: 18px 20px;
+    }
+    .stat-card span { display: block; font-size: 0.82rem; color: #9edbff; margin-bottom: 6px; }
+    .stat-card strong { font-size: 1.8rem; color: #fff; }
+
+    .filter-bar {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+      gap: 12px; margin-bottom: 18px;
+    }
+    .filter-pills { display: flex; flex-wrap: wrap; gap: 10px; }
+    .filter-pill {
+      padding: 8px 16px; border-radius: 22px; text-decoration: none;
+      font-size: 0.88rem; font-weight: 600;
+      background: rgba(0, 0, 0, 0.45); border: 1px solid rgba(0, 212, 255, 0.35); color: #cdeaff;
+      transition: 0.2s;
+    }
+    .filter-pill:hover, .filter-pill.active {
+      background: linear-gradient(45deg, #00d4ff, #00ff88);
+      color: #000; border-color: transparent;
+    }
+
+    .panel {
+      background: rgba(8, 18, 34, 0.82);
+      border: 1px solid rgba(0, 212, 255, 0.3);
+      border-radius: 18px;
+      padding: 20px;
+      margin-bottom: 28px;
+      overflow-x: auto;
+    }
+    .panel h2 {
+      font-size: 1.25rem; color: #00d4ff; margin-bottom: 14px;
+      display: flex; align-items: center; gap: 10px;
+    }
+
+    table { width: 100%; border-collapse: collapse; min-width: 780px; }
+    th, td {
+      padding: 12px 14px; text-align: left;
+      border-bottom: 1px solid rgba(0, 212, 255, 0.14);
+      font-size: 0.9rem;
+    }
+    th { color: #00ff88; background: rgba(0, 212, 255, 0.1); font-weight: 700; }
+    tr:hover { background: rgba(0, 212, 255, 0.05); }
+
+    .tag {
+      display: inline-block; padding: 4px 10px; border-radius: 14px;
+      font-size: 0.78rem; font-weight: 700; white-space: nowrap;
+    }
+    .tag-red { background: rgba(255, 77, 77, 0.18); color: #ff8080; border: 1px solid rgba(255, 77, 77, 0.5); }
+    .tag-amber { background: rgba(255, 170, 0, 0.18); color: #ffcc66; border: 1px solid rgba(255, 170, 0, 0.5); }
+    .tag-green { background: rgba(0, 255, 136, 0.16); color: #00ff88; border: 1px solid rgba(0, 255, 136, 0.5); }
+    .tag-cyan { background: rgba(0, 212, 255, 0.16); color: #00d4ff; border: 1px solid rgba(0, 212, 255, 0.5); }
+
+    .btn-mini {
+      background: linear-gradient(45deg, #ff6b6b, #ffaa00);
+      color: #000; border: none; padding: 6px 12px; border-radius: 18px;
+      font-weight: 700; font-size: 0.78rem; cursor: pointer;
+    }
+    .btn-mini:hover { opacity: 0.9; }
+
+    .empty-state {
+      text-align: center; padding: 36px 16px; color: #9edbff;
+    }
+    .empty-state a { color: #00ff88; font-weight: 700; }
+
+    footer {
+      background: rgba(0, 0, 0, 0.78); text-align: center;
+      padding: 22px; border-top: 1px solid rgba(0, 212, 255, 0.3);
+      color: #cdeaff; font-size: 14px;
+    }
+  </style>
+</head>
+<body>
+  <nav>
+    <div class="logo"><i class="fas fa-shield-alt"></i> AEGIS-IoT</div>
+    <ul class="nav">
+      <li><a href="/home">Home</a></li>
+      <li><a href="/model">Model</a></li>
+      <li><a href="/ip-inspect">IP Inspector</a></li>
+      <li><a href="/prediction">Prediction</a></li>
+      <li><a href="/history" class="active">History</a></li>
+      <li><a href="/knowledge-hub">Knowledge Hub</a></li>
+      <li class="logout-btn"><a href="/logout">Logout</a></li>
+    </ul>
+  </nav>
+
+  <main>
+    <div class="page-header">
+      <div>
+        <h1>Threat Detection &amp; Audit History</h1>
+        <p class="subtitle">Admin overview of packet classifications, severity levels, and containment status.</p>
+      </div>
+      <span class="db-pill db-ok">
+        <i class="fas fa-user-shield"></i> Admin Console
+      </span>
+    </div>
+
+    <div class="stats-grid">
+      <div class="stat-card">
+        <span>Total Packet Scans</span>
+        <strong>{{ summary.total_scans }}</strong>
+      </div>
+      <div class="stat-card" style="border-color: rgba(255,77,77,0.4);">
+        <span>Threats Detected</span>
+        <strong style="color:#ff8080;">{{ summary.threats_detected }}</strong>
+      </div>
+      <div class="stat-card" style="border-color: rgba(0,255,136,0.4);">
+        <span>Threats Controlled</span>
+        <strong style="color:#00ff88;">{{ summary.threats_controlled }}</strong>
+      </div>
+      <div class="stat-card" style="border-color: rgba(255,170,0,0.4);">
+        <span>Pending Containment</span>
+        <strong style="color:#ffcc66;">{{ summary.active_threats }}</strong>
+      </div>
+      <div class="stat-card">
+        <span>Safe Traffic</span>
+        <strong style="color:#00d4ff;">{{ summary.benign_count }}</strong>
+      </div>
+    </div>
+
+    <div class="filter-bar">
+      <div class="filter-pills">
+        <a href="/history?filter=all" class="filter-pill {{ 'active' if filter_mode == 'all' else '' }}">All Events</a>
+        <a href="/history?filter=threats" class="filter-pill {{ 'active' if filter_mode == 'threats' else '' }}">Threats Only</a>
+        <a href="/history?filter=active" class="filter-pill {{ 'active' if filter_mode == 'active' else '' }}">Action Required</a>
+        <a href="/history?filter=controlled" class="filter-pill {{ 'active' if filter_mode == 'controlled' else '' }}">Controlled</a>
+        <a href="/history?filter=safe" class="filter-pill {{ 'active' if filter_mode == 'safe' else '' }}">Safe Traffic</a>
+      </div>
+      <a href="/prediction" class="filter-pill active"><i class="fas fa-plus"></i> Run New Packet Scan</a>
+    </div>
+
+    <div class="panel">
+      <h2><i class="fas fa-list-check"></i> Intrusion Detection History (Latest 100)</h2>
+      {% if logs %}
+      <table>
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Timestamp</th>
+            <th>Analyst</th>
+            <th>Predicted Class</th>
+            <th>Severity</th>
+            <th>Key Telemetry</th>
+            <th>Control Status</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for row in logs %}
+          <tr>
+            <td>{{ row.id }}</td>
+            <td>{{ row.created_at }}</td>
+            <td>{{ row.user_email }}</td>
+            <td>
+              {% if row.is_threat %}
+                <strong style="color:#ff8080;">{{ row.predicted_class }}</strong>
+              {% else %}
+                <strong style="color:#00ff88;">{{ row.predicted_class }}</strong>
+              {% endif %}
+            </td>
+            <td>
+              {% if row.severity in ['Critical', 'High'] %}
+                <span class="tag tag-red">{{ row.severity }}</span>
+              {% elif row.severity in ['Medium', 'Medium-High'] %}
+                <span class="tag tag-amber">{{ row.severity }}</span>
+              {% else %}
+                <span class="tag tag-green">{{ row.severity }}</span>
+              {% endif %}
+            </td>
+            <td style="font-size:0.82rem; color:#cbeeff;">
+              Dur: {{ '%.1f'|format(row.flow_duration or 0) }} | RST: {{ '%.1f'|format(row.rst_count or 0) }} | Size: {{ '%.1f'|format(row.tot_size or 0) }}
+            </td>
+            <td id="status-cell-{{ row.id }}">
+              {% if row.control_status == 'Controlled' %}
+                <span class="tag tag-green"><i class="fas fa-circle-check"></i> Controlled</span>
+              {% elif row.control_status == 'Safe' %}
+                <span class="tag tag-cyan">Safe</span>
+              {% else %}
+                <span class="tag tag-amber">{{ row.control_status }}</span>
+              {% endif %}
+            </td>
+            <td id="action-cell-{{ row.id }}">
+              {% if row.is_threat and row.control_status != 'Controlled' %}
+                <button type="button" class="btn-mini" onclick="markControlled({{ row.id }}, this)">
+                  Mark Controlled
+                </button>
+              {% else %}
+                <span style="color:#88b8d0; font-size:0.82rem;">—</span>
+              {% endif %}
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+      {% else %}
+      <div class="empty-state">
+        <p>No prediction logs recorded for this filter yet. <a href="/prediction">Run a packet prediction &rarr;</a></p>
+      </div>
+      {% endif %}
+    </div>
+  </main>
+
+  <footer>© 2026 AEGIS-IoT | Intrusion Detection &amp; Mitigation Platform</footer>
+
+  <script>
+    function markControlled(logId, btn) {
+      btn.disabled = true;
+      btn.textContent = 'Updating...';
+      fetch(`/api/control/${logId}`, {
+        method: 'POST',
+        headers: { 'X-CSRFToken': '{{ csrf_token() }}' }
+      })
+        .then(r => r.json())
+        .then(data => {
+          if (data.ok) {
+            const statusCell = document.getElementById(`status-cell-${logId}`);
+            const actionCell = document.getElementById(`action-cell-${logId}`);
+            if (statusCell) {
+              statusCell.innerHTML = '<span class="tag tag-green"><i class="fas fa-circle-check"></i> Controlled</span>';
+            }
+            if (actionCell) {
+              actionCell.innerHTML = '<span style="color:#88b8d0; font-size:0.82rem;">—</span>';
+            }
+          } else {
+            btn.disabled = false;
+            btn.textContent = 'Mark Controlled';
+          }
+        })
+        .catch(() => {
+          btn.disabled = false;
+          btn.textContent = 'Mark Controlled';
+        });
+    }
+  </script>
+</body>
+</html>
